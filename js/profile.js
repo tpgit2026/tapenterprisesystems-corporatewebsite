@@ -144,9 +144,9 @@
       q: 'What do you picture us building?',
       hint: 'Not sure? Pick that. Helping you decide is part of our job.',
       options: [
-        { v: 'Website', l: 'Website' },
-        { v: 'Web app', l: 'Web app' },
         { v: 'Mobile app', l: 'Mobile app' },
+        { v: 'Web app', l: 'Web app' },
+        { v: 'Website for my app', l: 'Website for my app' },
         { v: 'ERP or business system', l: 'ERP or business system' },
         { v: 'Integrations and automation', l: 'Integrations & automation' },
         { v: 'AI features', l: 'AI features' },

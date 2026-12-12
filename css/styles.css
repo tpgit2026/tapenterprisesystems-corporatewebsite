@@ -678,3 +678,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
 .tblw .tbl:has(th:nth-child(4)) { min-width: 680px; }
 .prose .related__list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 @media (max-width: 700px) { .tbl th, .tbl td { padding: 14px 12px; } .tblw { margin-inline: -24px; padding-inline: 24px; } }
+@media (max-width: 600px) { .tblw { margin-inline: -16px; padding-inline: 16px; } }
+.brief { margin: 0; padding: 26px 28px; overflow-x: auto; border: 1px solid var(--line-2); background: #080c11; color: var(--ink); font: 500 15.5px/1.9 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+.prose__sec[id] { scroll-margin-top: 90px; }
+.prose__sec > h2 + .related__list { margin-top: 4px; }
