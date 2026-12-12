@@ -49,7 +49,7 @@
         <a href="#promises">Why TAP</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn--line nav__cta" href="#contact">Start a project <span class="sq"></span></a>
+      <a class="btn btn--line nav__cta" href="#profile" data-profile>Start a project <span class="sq"></span></a>
       <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
     <div class="menu" id="menu" hidden>
@@ -58,7 +58,7 @@
       <a href="#process">Process</a>
       <a href="#promises">Why TAP</a>
       <a href="#faq">FAQ</a>
-      <a href="#contact" class="menu__cta">Start a project →</a>
+      <a href="#profile" class="menu__cta" data-profile>Start a project →</a>
     </div>
   </header>
 
@@ -85,9 +85,10 @@
               and built to last. You get a clear price, working software every two weeks, and code that is yours.
             </p>
             <div class="hero__cta rise">
-              <a class="btn btn--glow btn--lg" href="#contact">Tell us your idea <span class="arrow">→</span></a>
+              <a class="btn btn--glow btn--lg" href="#profile" data-profile>Start your project <span class="arrow">→</span></a>
               <a class="link" href="#plain">What exactly do you do?</a>
             </div>
+            <p class="hero__idea rise"><span class="sq"></span>Only have an idea? <a href="#idea">That's a great place to start.</a></p>
           </div>
 
           <div class="pad gb rise" aria-label="An interactive grid of squares. Tap them.">
@@ -131,6 +132,36 @@
           <div class="flow gb"><span class="flow__n">We build</span><b>Software that fits</b><small>An order system your whole team can use.</small></div>
           <span class="flow__arrow" aria-hidden="true"></span>
           <div class="flow gb"><span class="flow__n">You get</span><b>Time and clarity back</b><small>Fewer mistakes, live numbers, happier customers.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JUST AN IDEA ============ -->
+    <section class="sec idea" id="idea">
+      <div class="glow glow--d" aria-hidden="true"></div>
+      <div class="wrap idea__in">
+        <div class="idea__copy">
+          <p class="kicker"><span class="sq"></span>For people with just an idea</p>
+          <h2 class="idea__h">No team. No tech. <br>Just an idea? <em class="shine">Perfect.</em></h2>
+          <p class="idea__lead">You don't need a business plan, designs or a technical co-founder to talk to us. Many of the best projects start with one sentence and a hunch. We help you turn it into something real, one sensible step at a time.</p>
+          <ol class="idea__steps">
+            <li><b>Shape it</b><span>We ask the right questions and help you work out who it's for and what to build first.</span></li>
+            <li><b>Test it cheaply</b><span>A clickable prototype you can show real people before spending on a full build.</span></li>
+            <li><b>Launch a first version</b><span>A focused product in weeks, built so it can grow when your users do.</span></li>
+          </ol>
+          <a class="btn btn--glow btn--lg" href="#profile" data-profile="idea">I have an idea <span class="arrow">→</span></a>
+        </div>
+        <div class="idea__art" aria-hidden="true">
+          <div class="spark gb">
+            <p class="spark__q"><span class="sq"></span>Tell us your idea in a sentence or two.</p>
+            <p class="spark__a"><span data-typer>An app that lets local gyms sell class passes online</span><i class="caret"></i></p>
+            <div class="spark__opts">
+              <span><kbd>A</kbd>Everyday people</span>
+              <span class="on"><kbd>B</kbd>Businesses</span>
+              <span><kbd>C</kbd>Both</span>
+            </div>
+            <div class="spark__bar"><i></i><i></i><i></i><i class="now"></i><i></i><i></i><i></i><i></i></div>
+          </div>
         </div>
       </div>
     </section>
@@ -241,7 +272,7 @@
               <span class="step__dot"></span>
               <p class="step__when">Week 1</p>
               <h3>Listen</h3>
-              <p>We learn how your business works today, who will use the software and what "done" looks like. You get a written scope and a fixed quote.</p>
+              <p>It starts with a short project profile, then a free call. We learn how things work today, who will use the software and what "done" looks like. You get a written scope and a fixed quote.</p>
             </article>
             <article class="step">
               <span class="step__dot"></span>
@@ -302,7 +333,7 @@
               <li>Live reports instead of month-end surprises</li>
               <li>The right access for every person, with a full history</li>
             </ul>
-            <a class="btn btn--line" href="#contact" data-interest="TAP ERP early access">Ask for early access <span class="arrow">→</span></a>
+            <a class="btn btn--line" href="mailto:hello@tapenterprisesystems.com?subject=TAP%20ERP%20early%20access">Ask for early access <span class="arrow">→</span></a>
           </div>
           <div class="prod__art gb" aria-hidden="true">
             <div class="mods">
@@ -339,6 +370,10 @@
         </header>
         <div class="faq__list">
           <details>
+            <summary>I only have an idea. Can you still help?</summary>
+            <p>Yes, and we enjoy it. You don't need designs, a plan or technical knowledge. We help you shape the idea, test it cheaply with a prototype, and build a first version when you're ready.</p>
+          </details>
+          <details>
             <summary>What does a project cost?</summary>
             <p>It depends on what you need, so we don't publish a price list. After a free first call we send a written scope with a fixed quote. You'll know the full cost before any work starts.</p>
           </details>
@@ -373,34 +408,23 @@
         <div class="contact__copy">
           <p class="kicker"><span class="sq"></span>Start a project</p>
           <h2>Let's talk<br>about <em>your idea.</em></h2>
-          <p>Tell us what you have in mind, even if it's rough. We'll reply within one working day with honest next steps, and the first call is free.</p>
+          <p>Tell us what you have in mind, even if it's rough. Our short project profile asks the questions we'd ask in a first meeting, so our first reply is already useful. We answer within one working day, and the first call is free.</p>
+          <p class="contact__or">Prefer plain email?</p>
           <a class="contact__mail" href="mailto:hello@tapenterprisesystems.com">hello@tapenterprisesystems.com</a>
         </div>
 
-        <form class="form gb" data-contact novalidate>
-          <fieldset class="form__chips">
-            <legend>What do you need? <span>Pick any</span></legend>
-            <div class="chips" data-chips>
-              <button type="button" aria-pressed="false">Website</button>
-              <button type="button" aria-pressed="false">Web app</button>
-              <button type="button" aria-pressed="false">Mobile app</button>
-              <button type="button" aria-pressed="false">ERP / business system</button>
-              <button type="button" aria-pressed="false">Integration or automation</button>
-              <button type="button" aria-pressed="false">Help with an existing system</button>
-              <button type="button" aria-pressed="false">Not sure yet</button>
-            </div>
-          </fieldset>
-          <div class="form__row">
-            <label><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>
-            <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <div class="launch gb">
+          <p class="launch__k"><span class="sq"></span>Project profile</p>
+          <h3>Answer a few good questions. <em>We'll do the rest.</em></h3>
+          <ul class="launch__meta"><li><b>3</b> minutes</li><li><b>9–11</b> questions</li><li><b>0</b> jargon</li></ul>
+          <p class="launch__lead">Start where you are:</p>
+          <div class="launch__paths">
+            <button type="button" data-profile="idea"><kbd>A</kbd><span><b>I have an idea</b><small>Nothing built yet</small></span><i>→</i></button>
+            <button type="button" data-profile="business"><kbd>B</kbd><span><b>I run a business</b><small>And want better software</small></span><i>→</i></button>
+            <button type="button" data-profile="product"><kbd>C</kbd><span><b>I have a product</b><small>That needs help</small></span><i>→</i></button>
           </div>
-          <label><span>Company <small>(optional)</small></span><input name="company" type="text" autocomplete="organization"></label>
-          <label><span>Tell us a bit more</span><textarea name="message" rows="4" required placeholder="What would you like to build, and who is it for?"></textarea></label>
-          <div class="form__end">
-            <button class="btn btn--glow btn--lg" type="submit">Send <span class="arrow">→</span></button>
-            <p class="form__status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
+          <p class="launch__note">Your answers stay in your browser until you choose to send them.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -432,5 +456,6 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/profile.js" defer></script>
 </body>
 </html>

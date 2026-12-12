@@ -178,6 +178,26 @@
     c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
   }));
 
+  /* ---------- Idea section: typed example ideas ---------- */
+  const typer = $('[data-typer]');
+  if (typer && !reduce) {
+    const ideas = [
+      'An app that lets local gyms sell class passes online',
+      'A marketplace for home cooks and office lunches',
+      'A portal where parents see homework and results',
+      'A tool that tracks rental properties and repairs',
+    ];
+    let k = 0, i = ideas[0].length, del = true, running = false;
+    const tick = () => {
+      const txt = ideas[k];
+      if (del) { i--; if (i <= 0) { del = false; k = (k + 1) % ideas.length; } }
+      else { i++; if (i >= ideas[k].length) { del = true; typer.textContent = ideas[k]; return setTimeout(tick, 2200); } }
+      typer.textContent = (del ? txt : ideas[k]).slice(0, i);
+      setTimeout(tick, del ? 22 : 45);
+    };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !running) { running = true; setTimeout(tick, 1800); } }).observe(typer);
+  }
+
   /* ---------- Process track fills as you scroll ---------- */
   const track = $('[data-track]');
   if (track) {
