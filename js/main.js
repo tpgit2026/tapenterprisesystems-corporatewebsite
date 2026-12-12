@@ -31,77 +31,14 @@
   $$('.hero .rise').forEach((el, i) => el.style.setProperty('--d', `${i * .08}s`));
   $$('.rise').forEach(el => io.observe(el));
 
-  /* ---------- Tap pad ---------- */
-  const pad = $('[data-pad]');
-  if (pad) {
-    const COLS = 6, ROWS = 5, N = COLS * ROWS;
-    const msg = $('[data-pad-msg]'), countEl = $('[data-pad-count]');
-    // a small "T" drawn in ink, and the logo's blue square in the corner
-    const T = new Set([0, 1, 2, 3, 4, 8, 14, 20, 26]);
-    const BLUE = N - 1;
-    const keys = [];
-    for (let i = 0; i < N; i++) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'key';
-      b.setAttribute('aria-label', `Square ${i + 1}`);
-      if (T.has(i)) b.classList.add('is-ink');
-      if (i === BLUE) b.classList.add('is-dot');
-      pad.appendChild(b);
-      keys.push(b);
-    }
-    const lines = [
-      [1, 'Nice. One more?'],
-      [5, 'See? Simple to use.'],
-      [12, 'That\'s the whole idea.'],
-      [20, 'You\'d be a great tester.'],
-      [30, 'Okay, let\'s build something.'],
-    ];
-    let taps = 0;
-    const wave = (i) => {
-      if (reduce) return;
-      const r0 = Math.floor(i / COLS), c0 = i % COLS;
-      keys.forEach((k, j) => {
-        const d = Math.abs(Math.floor(j / COLS) - r0) + Math.abs(j % COLS - c0);
-        if (!d || k.classList.contains('is-on') || k.classList.contains('is-ink') || k.classList.contains('is-dot')) return;
-        setTimeout(() => { k.classList.add('is-wave'); setTimeout(() => k.classList.remove('is-wave'), 260); }, d * 55);
-      });
-    };
-    const press = (k, i) => {
-      k.classList.add('is-down');
-      setTimeout(() => k.classList.remove('is-down'), 120);
-      if (!k.classList.contains('is-ink') && !k.classList.contains('is-dot')) k.classList.toggle('is-on');
-      wave(i);
-      taps++;
-      countEl.textContent = taps;
-      const line = [...lines].reverse().find(([n]) => taps >= n);
-      if (line) msg.textContent = line[1];
-    };
-    keys.forEach((k, i) => k.addEventListener('click', () => press(k, i)));
-
-    // a gentle idle animation until someone taps
-    if (!reduce) {
-      let idle = setInterval(() => {
-        if (taps) return clearInterval(idle);
-        const free = keys.filter(k => !k.classList.contains('is-ink') && !k.classList.contains('is-on') && !k.classList.contains('is-dot'));
-        const k = free[Math.floor(Math.random() * free.length)];
-        k.classList.add('is-down', 'is-wave');
-        setTimeout(() => k.classList.remove('is-down'), 140);
-        setTimeout(() => k.classList.remove('is-wave'), 700);
-      }, 900);
-    }
-  }
-
-  /* ---------- Hero: moving gradient light (blue / teal / amber) ---------- */
+  /* ---------- Hero: soft, dark moving blue light ---------- */
   const canvas = $('.hero__canvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
     const blobs = [
-      { x: .18, y: .25, r: .55, c: '31,111,181', a: .55, sx: .00011, sy: .00009, p: 0 },
-      { x: .82, y: .20, r: .45, c: '56,150,230', a: .34, sx: .00009, sy: .00013, p: 1.7 },
-      { x: .65, y: .78, r: .50, c: '242,169,59', a: .26, sx: .00008, sy: .00010, p: 3.1 },
-      { x: .30, y: .85, r: .40, c: '74,168,240', a: .35, sx: .00013, sy: .00007, p: 4.4 },
-      { x: .95, y: .65, r: .35, c: '14,70,140',  a: .55, sx: .00010, sy: .00012, p: 5.2 },
+      { x: .15, y: .20, r: .60, c: '24,78,140', a: .32, sx: .00009, sy: .00008, p: 0 },
+      { x: .85, y: .30, r: .50, c: '14,52,104', a: .30, sx: .00008, sy: .00011, p: 2.1 },
+      { x: .50, y: .95, r: .45, c: '31,96,170', a: .12, sx: .00011, sy: .00007, p: 4.0 },
     ];
     let w = 0, h = 0, raf = 0, on = true;
     const m = { x: .5, y: .5 }, mt = { x: .5, y: .5 };
