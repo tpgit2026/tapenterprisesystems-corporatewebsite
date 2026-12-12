@@ -92,6 +92,92 @@
     }
   }
 
+  /* ---------- Hero: moving gradient light (blue / teal / amber) ---------- */
+  const canvas = $('.hero__canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const blobs = [
+      { x: .18, y: .25, r: .55, c: '31,111,181', a: .55, sx: .00011, sy: .00009, p: 0 },
+      { x: .82, y: .20, r: .45, c: '25,194,176', a: .38, sx: .00009, sy: .00013, p: 1.7 },
+      { x: .65, y: .78, r: .50, c: '242,169,59', a: .26, sx: .00008, sy: .00010, p: 3.1 },
+      { x: .30, y: .85, r: .40, c: '74,168,240', a: .35, sx: .00013, sy: .00007, p: 4.4 },
+      { x: .95, y: .65, r: .35, c: '14,70,140',  a: .55, sx: .00010, sy: .00012, p: 5.2 },
+    ];
+    let w = 0, h = 0, raf = 0, on = true;
+    const m = { x: .5, y: .5 }, mt = { x: .5, y: .5 };
+    const size = () => {
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      const s = Math.min(devicePixelRatio || 1, 1.5) * .5; // half resolution: it's soft light anyway
+      canvas.width = w * s; canvas.height = h * s; ctx.setTransform(s, 0, 0, s, 0, 0);
+    };
+    const draw = t => {
+      m.x += (mt.x - m.x) * .03; m.y += (mt.y - m.y) * .03;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#06080b'; ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      const M = Math.max(w, h);
+      blobs.forEach((b, i) => {
+        const x = (b.x + Math.sin(t * b.sx + b.p) * .14 + (m.x - .5) * (i % 2 ? .08 : -.08)) * w;
+        const y = (b.y + Math.cos(t * b.sy + b.p) * .12 + (m.y - .5) * (i % 2 ? -.06 : .06)) * h;
+        const r = b.r * M * (1 + Math.sin(t * .0003 + b.p) * .08);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${b.c},${b.a})`);
+        g.addColorStop(.5, `rgba(${b.c},${b.a * .3})`);
+        g.addColorStop(1, `rgba(${b.c},0)`);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      });
+      if (on && !reduce) raf = requestAnimationFrame(draw);
+    };
+    size(); addEventListener('resize', size);
+    canvas.parentElement.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect();
+      mt.x = (e.clientX - r.left) / r.width; mt.y = (e.clientY - r.top) / r.height;
+    });
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(draw); }).observe(canvas);
+    raf = requestAnimationFrame(draw);
+  }
+
+  /* ---------- "In plain words": words light up as you read ---------- */
+  const words = $('[data-words]');
+  if (words) {
+    words.innerHTML = words.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+    const ws = $$('.w', words);
+    const lit = () => {
+      const r = words.getBoundingClientRect();
+      const p = Math.min(Math.max((innerHeight * .85 - r.top) / (r.height + innerHeight * .35), 0), 1);
+      const n = Math.round(p * ws.length * 1.15);
+      ws.forEach((w, i) => w.classList.toggle('on', i < n || reduce));
+    };
+    addEventListener('scroll', lit, { passive: true }); lit();
+  }
+
+  /* ---------- Who we help: tabs ---------- */
+  const who = $('[data-who]');
+  if (who) {
+    const tabs = $$('[role="tab"]', who);
+    const select = (t, focus) => {
+      tabs.forEach(x => {
+        const sel = x === t;
+        x.setAttribute('aria-selected', sel); x.tabIndex = sel ? 0 : -1;
+        $('#' + x.getAttribute('aria-controls')).hidden = !sel;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
+      });
+    });
+  }
+
+  /* ---------- Light that follows the cursor on service cards ---------- */
+  $$('.svc__card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }));
+
   /* ---------- Process track fills as you scroll ---------- */
   const track = $('[data-track]');
   if (track) {

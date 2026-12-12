@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TAP Enterprise Systems | The Applications People</title>
-  <meta name="description" content="TAP Enterprise Systems LLP builds digital products, applications, platforms and technology solutions. Clear prices, working software every two weeks, and you own everything we build.">
-  <meta name="theme-color" content="#f5f3ef">
+  <meta name="description" content="TAP Enterprise Systems LLP builds websites, web and mobile apps, ERP and business platforms. Clear prices, working software every two weeks, and you own everything we build.">
+  <meta name="theme-color" content="#06080b">
   <link rel="canonical" href="https://tapenterprisesystems.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
@@ -36,6 +36,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="top">
@@ -43,19 +44,19 @@
       <a class="mark" href="#top" aria-label="TAP Enterprise Systems, home">TAP<i></i></a>
       <nav class="nav__links" aria-label="Primary">
         <a href="#services">Services</a>
+        <a href="#who">Who we help</a>
         <a href="#process">Process</a>
         <a href="#promises">Why TAP</a>
-        <a href="#about">About</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn--ink nav__cta" href="#contact">Start a project <span class="sq"></span></a>
+      <a class="btn btn--line nav__cta" href="#contact">Start a project <span class="sq"></span></a>
       <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
     <div class="menu" id="menu" hidden>
       <a href="#services">Services</a>
+      <a href="#who">Who we help</a>
       <a href="#process">Process</a>
       <a href="#promises">Why TAP</a>
-      <a href="#about">About</a>
       <a href="#faq">FAQ</a>
       <a href="#contact" class="menu__cta">Start a project →</a>
     </div>
@@ -64,6 +65,8 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__lines" aria-hidden="true"></div>
       <div class="wrap">
         <div class="hero__meta rise">
           <span>TAP Enterprise Systems LLP</span>
@@ -75,19 +78,19 @@
           <div class="hero__copy">
             <h1 class="hero__h rise">
               We build the apps<br>
-              your business <em>runs&nbsp;on.</em>
+              your business <em class="shine">runs&nbsp;on.</em>
             </h1>
             <p class="hero__lead rise">
-              Websites, web and mobile apps, ERP and business platforms, designed around the people who use them
+              Websites, web and mobile apps, ERP and business systems, designed around the people who use them
               and built to last. You get a clear price, working software every two weeks, and code that is yours.
             </p>
             <div class="hero__cta rise">
-              <a class="btn btn--blue btn--lg" href="#contact">Tell us your idea <span class="arrow">→</span></a>
-              <a class="link" href="#services">See what we do</a>
+              <a class="btn btn--glow btn--lg" href="#contact">Tell us your idea <span class="arrow">→</span></a>
+              <a class="link" href="#plain">What exactly do you do?</a>
             </div>
           </div>
 
-          <div class="pad rise" aria-label="An interactive grid of squares. Tap them.">
+          <div class="pad gb rise" aria-label="An interactive grid of squares. Tap them.">
             <div class="pad__keys" data-pad></div>
             <div class="pad__foot">
               <span data-pad-msg>Go on, tap a few.</span>
@@ -113,50 +116,120 @@
       </div>
     </div>
 
+    <!-- ============ IN PLAIN WORDS ============ -->
+    <section class="sec plain" id="plain">
+      <div class="glow glow--a" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker"><span class="sq"></span>In plain words</p>
+        <p class="plain__text" data-words>
+          You tell us how your business works and where it hurts. We design and build the software that fixes it:
+          a website, an app, or a complete system for your team. Then we stay to keep it running and make it better.
+        </p>
+        <div class="plain__flow">
+          <div class="flow gb"><span class="flow__n">You bring</span><b>An idea or a problem</b><small>"Our orders live in five spreadsheets."</small></div>
+          <span class="flow__arrow" aria-hidden="true"></span>
+          <div class="flow gb"><span class="flow__n">We build</span><b>Software that fits</b><small>An order system your whole team can use.</small></div>
+          <span class="flow__arrow" aria-hidden="true"></span>
+          <div class="flow gb"><span class="flow__n">You get</span><b>Time and clarity back</b><small>Fewer mistakes, live numbers, happier customers.</small></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SERVICES ============ -->
     <section class="sec" id="services">
       <div class="wrap">
-        <header class="sec__head">
-          <p class="kicker"><span class="sq"></span>Services</p>
-          <h2 class="sec__h">Four things we do,<br><em>and do properly.</em></h2>
+        <header class="sec__head sec__head--split">
+          <div>
+            <p class="kicker"><span class="sq"></span>Services</p>
+            <h2 class="sec__h">Four things we do,<br><em class="shine">and do properly.</em></h2>
+          </div>
+          <p class="sec__p">Every project uses one or more of these. If you're not sure which you need, that's normal. Working it out is part of the first conversation.</p>
         </header>
 
-        <ol class="rows">
-          <li class="row" tabindex="0">
-            <span class="row__n">01</span>
-            <h3 class="row__t">Digital Products</h3>
-            <p class="row__d">Got an idea for a product? We help you test it, design it and launch a first version quickly, then keep improving it based on how people actually use it.</p>
-            <ul class="row__tags"><li>Discovery</li><li>UX &amp; UI design</li><li>MVPs</li><li>Product analytics</li></ul>
-          </li>
-          <li class="row" tabindex="0">
-            <span class="row__n">02</span>
-            <h3 class="row__t">Applications</h3>
-            <p class="row__d">Web and mobile apps for your customers and your own team. Fast, easy to use on any screen, and built so they don't fall apart when you grow.</p>
-            <ul class="row__tags"><li>Web apps</li><li>Android &amp; iOS</li><li>Customer portals</li><li>Internal tools</li></ul>
-          </li>
-          <li class="row" tabindex="0">
-            <span class="row__n">03</span>
-            <h3 class="row__t">Platforms</h3>
-            <p class="row__d">ERP, CRM, billing and operations systems that bring your whole business into one place, with the right access for every person and a record of every change.</p>
-            <ul class="row__tags"><li>ERP</li><li>SaaS</li><li>Workflows &amp; approvals</li><li>Reporting</li></ul>
-          </li>
-          <li class="row" tabindex="0">
-            <span class="row__n">04</span>
-            <h3 class="row__t">Technology Solutions</h3>
-            <p class="row__d">The work behind the scenes: cloud setup, integrations between your tools, automation and AI, security and long-term support.</p>
-            <ul class="row__tags"><li>Cloud &amp; DevOps</li><li>APIs &amp; integrations</li><li>AI &amp; automation</li><li>Support</li></ul>
-          </li>
-        </ol>
+        <div class="svc">
+          <article class="svc__card gb">
+            <div class="svc__top"><span class="svc__n">01</span><span class="svc__ico" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <h3>Digital Products</h3>
+            <p>Turning a new idea into a product people pay for. We help you test it, design it and launch a first version quickly, then improve it based on how people actually use it.</p>
+            <dl><dt>Good for</dt><dd>Founders, new business lines, customer-facing products</dd></dl>
+          </article>
+          <article class="svc__card gb">
+            <div class="svc__top"><span class="svc__n">02</span><span class="svc__ico svc__ico--b" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <h3>Applications</h3>
+            <p>Websites, web apps and Android or iOS apps for your customers or your own team. Fast, easy to use on any screen, and built so they don't fall apart when you grow.</p>
+            <dl><dt>Good for</dt><dd>Booking, ordering, customer portals, field teams, internal tools</dd></dl>
+          </article>
+          <article class="svc__card gb">
+            <div class="svc__top"><span class="svc__n">03</span><span class="svc__ico svc__ico--c" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <h3>Platforms</h3>
+            <p>ERP, CRM, billing and operations systems that bring your whole business into one place, with the right access for every person and a record of every change.</p>
+            <dl><dt>Good for</dt><dd>Growing companies that have outgrown spreadsheets and disconnected tools</dd></dl>
+          </article>
+          <article class="svc__card gb">
+            <div class="svc__top"><span class="svc__n">04</span><span class="svc__ico svc__ico--d" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <h3>Technology Solutions</h3>
+            <p>The work behind the scenes: cloud hosting, connecting the tools you already use, automation and AI, security reviews and long-term support.</p>
+            <dl><dt>Good for</dt><dd>Teams with existing systems that need to work better together</dd></dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHO WE HELP ============ -->
+    <section class="sec sec--deep" id="who">
+      <div class="glow glow--b" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="kicker"><span class="sq"></span>Who we help</p>
+          <h2 class="sec__h">Pick your business.<br><em class="shine">See what we'd build.</em></h2>
+        </header>
+
+        <div class="who" data-who>
+          <div class="who__tabs" role="tablist" aria-label="Business types">
+            <button role="tab" aria-selected="true" aria-controls="who-retail" id="w-retail">Retail &amp; distribution</button>
+            <button role="tab" aria-selected="false" aria-controls="who-health" id="w-health" tabindex="-1">Clinics &amp; healthcare</button>
+            <button role="tab" aria-selected="false" aria-controls="who-services" id="w-services" tabindex="-1">Service businesses</button>
+            <button role="tab" aria-selected="false" aria-controls="who-mfg" id="w-mfg" tabindex="-1">Manufacturing</button>
+            <button role="tab" aria-selected="false" aria-controls="who-start" id="w-start" tabindex="-1">Startups</button>
+          </div>
+
+          <div class="who__panel gb" role="tabpanel" id="who-retail" aria-labelledby="w-retail">
+            <div class="who__col"><span class="who__l">Where it hurts</span><p>Stock counts that never match, orders on WhatsApp and paper, and no clear view of what's selling.</p></div>
+            <div class="who__col"><span class="who__l">What we'd build</span><p>One system for stock, orders, billing and GST invoices across every store and warehouse, plus a simple ordering app for your dealers.</p></div>
+            <div class="who__col who__col--out"><span class="who__l">What changes</span><p>Live stock everywhere, fewer wrong deliveries, and sales reports without the month-end scramble.</p></div>
+          </div>
+          <div class="who__panel gb" role="tabpanel" id="who-health" aria-labelledby="w-health" hidden>
+            <div class="who__col"><span class="who__l">Where it hurts</span><p>Phone-only appointments, no-shows, paper records and patients who can't easily reach you.</p></div>
+            <div class="who__col"><span class="who__l">What we'd build</span><p>Online booking with reminders, digital patient records with proper access control, and billing that ties it all together.</p></div>
+            <div class="who__col who__col--out"><span class="who__l">What changes</span><p>Fewer missed appointments, less time on the phone, and records you can find in seconds.</p></div>
+          </div>
+          <div class="who__panel gb" role="tabpanel" id="who-services" aria-labelledby="w-services" hidden>
+            <div class="who__col"><span class="who__l">Where it hurts</span><p>Leads lost in inboxes, quotes in Word files, and no idea which jobs actually make money.</p></div>
+            <div class="who__col"><span class="who__l">What we'd build</span><p>A CRM and job tracker shaped around how you work, with quotes, invoices and a client portal for updates.</p></div>
+            <div class="who__col who__col--out"><span class="who__l">What changes</span><p>Every lead followed up, faster quotes, and a clear view of profit by client and project.</p></div>
+          </div>
+          <div class="who__panel gb" role="tabpanel" id="who-mfg" aria-labelledby="w-mfg" hidden>
+            <div class="who__col"><span class="who__l">Where it hurts</span><p>Production planned on whiteboards, raw material surprises, and orders that slip without warning.</p></div>
+            <div class="who__col"><span class="who__l">What we'd build</span><p>Production planning, material and inventory tracking, and dashboards that warn you before something runs late.</p></div>
+            <div class="who__col who__col--out"><span class="who__l">What changes</span><p>Fewer stoppages, better on-time delivery, and decisions based on today's numbers.</p></div>
+          </div>
+          <div class="who__panel gb" role="tabpanel" id="who-start" aria-labelledby="w-start" hidden>
+            <div class="who__col"><span class="who__l">Where it hurts</span><p>A strong idea, limited time and budget, and no technical team yet.</p></div>
+            <div class="who__col"><span class="who__l">What we'd build</span><p>A focused first version of your product (web, mobile or both), designed to test the idea with real users and grow from there.</p></div>
+            <div class="who__col who__col--out"><span class="who__l">What changes</span><p>A working product in weeks, real feedback early, and a codebase you can build a team on.</p></div>
+          </div>
+          <p class="who__note">Don't see your industry? These are examples. We build for any business with a process that software can make easier.</p>
+        </div>
       </div>
     </section>
 
     <!-- ============ PROCESS ============ -->
-    <section class="sec sec--paper2" id="process">
+    <section class="sec" id="process">
       <div class="wrap">
         <header class="sec__head sec__head--split">
           <div>
             <p class="kicker"><span class="sq"></span>Process</p>
-            <h2 class="sec__h">How a project<br><em>with us goes.</em></h2>
+            <h2 class="sec__h">How a project<br><em class="shine">with us goes.</em></h2>
           </div>
           <p class="sec__p">No vanishing for months and coming back with a surprise. You see progress every two weeks and can change direction at any point.</p>
         </header>
@@ -193,24 +266,25 @@
       </div>
     </section>
 
-    <!-- ============ PROMISES (dark) ============ -->
-    <section class="sec sec--ink" id="promises">
+    <!-- ============ PROMISES ============ -->
+    <section class="sec sec--deep promises-sec" id="promises">
+      <div class="glow glow--c" aria-hidden="true"></div>
       <div class="wrap">
         <header class="sec__head sec__head--split">
           <div>
-            <p class="kicker kicker--light"><span class="sq"></span>Why TAP</p>
-            <h2 class="sec__h">Six promises<br><em>we put in writing.</em></h2>
+            <p class="kicker"><span class="sq"></span>Why TAP</p>
+            <h2 class="sec__h">Six promises<br><em class="shine">we put in writing.</em></h2>
           </div>
           <p class="sec__p">Choosing a software partner is a leap of faith. These are the things we commit to on every project, so it feels a lot less like one.</p>
         </header>
 
         <ol class="promises">
-          <li><span class="sq sq--lg"></span><div><h3>You'll know the price before we start.</h3><p>A fixed quote for a clear scope. If something changes, we agree it with you first.</p></div></li>
-          <li><span class="sq sq--lg"></span><div><h3>Everything we build is yours.</h3><p>Source code, designs and documentation belong to you once paid for. No lock-in.</p></div></li>
-          <li><span class="sq sq--lg"></span><div><h3>You'll see working software every two weeks.</h3><p>Real progress you can click on, not status reports.</p></div></li>
-          <li><span class="sq sq--lg"></span><div><h3>A real person answers within one working day.</h3><p>One point of contact who knows your project, in plain language.</p></div></li>
-          <li><span class="sq sq--lg"></span><div><h3>Security isn't an extra.</h3><p>Encryption, access control and backups are part of the build, not an add-on.</p></div></li>
-          <li><span class="sq sq--lg"></span><div><h3>We stay after launch.</h3><p>Support, updates and improvements for as long as you need them.</p></div></li>
+          <li><span class="promises__n">01</span><h3>You'll know the price before we start.</h3><p>A fixed quote for a clear scope. If something changes, we agree it with you first.</p></li>
+          <li><span class="promises__n">02</span><h3>Everything we build is yours.</h3><p>Source code, designs and documentation belong to you once paid for. No lock-in.</p></li>
+          <li><span class="promises__n">03</span><h3>Working software every two weeks.</h3><p>Real progress you can click on, not status reports.</p></li>
+          <li><span class="promises__n">04</span><h3>A real person answers within one working day.</h3><p>One point of contact who knows your project and speaks plainly.</p></li>
+          <li><span class="promises__n">05</span><h3>Security isn't an extra.</h3><p>Encryption, access control and backups are part of the build, not an add-on.</p></li>
+          <li><span class="promises__n">06</span><h3>We stay after launch.</h3><p>Support, updates and improvements for as long as you need them.</p></li>
         </ol>
       </div>
     </section>
@@ -228,9 +302,9 @@
               <li>Live reports instead of month-end surprises</li>
               <li>The right access for every person, with a full history</li>
             </ul>
-            <a class="btn btn--ink" href="#contact" data-interest="TAP ERP early access">Ask for early access <span class="arrow">→</span></a>
+            <a class="btn btn--line" href="#contact" data-interest="TAP ERP early access">Ask for early access <span class="arrow">→</span></a>
           </div>
-          <div class="prod__art" aria-hidden="true">
+          <div class="prod__art gb" aria-hidden="true">
             <div class="mods">
               <span>Sales</span><span>Purchase</span><span>Stock</span>
               <span>Accounts</span><span class="mods__core">TAP<i></i></span><span>People</span>
@@ -241,12 +315,12 @@
       </div>
     </section>
 
-    <!-- ============ ABOUT / NOTE ============ -->
-    <section class="sec sec--paper2" id="about">
+    <!-- ============ ABOUT ============ -->
+    <section class="sec sec--deep" id="about">
       <div class="wrap note">
         <p class="kicker"><span class="sq"></span>About us</p>
         <div class="note__body">
-          <p class="note__big">TAP stands for <strong>The Applications People</strong>. The name is the whole idea: software is only as good as the difference it makes to the <em>people</em> using it.</p>
+          <p class="note__big">TAP stands for <strong>The Applications People</strong>. The name is the whole idea: software is only as good as the difference it makes to the <em class="shine">people</em> using it.</p>
           <div class="note__cols">
             <p>Too much business software is hard to use, expensive to change and a mystery to the people paying for it. We started TAP to do it differently: talk plainly, show our work often, and build things that the person at the front desk enjoys using as much as the person reading the reports.</p>
             <p>We are a team of designers and engineers who care about getting the details right. We take on a limited number of projects at a time so each one gets proper attention, and we would rather tell you something won't work than build it anyway.</p>
@@ -261,7 +335,7 @@
       <div class="wrap faq">
         <header>
           <p class="kicker"><span class="sq"></span>FAQ</p>
-          <h2 class="sec__h">Fair<br><em>questions.</em></h2>
+          <h2 class="sec__h">Fair<br><em class="shine">questions.</em></h2>
         </header>
         <div class="faq__list">
           <details>
@@ -294,15 +368,16 @@
 
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact">
+      <div class="contact__bg" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wrap contact__in">
         <div class="contact__copy">
-          <p class="kicker kicker--light"><span class="sq"></span>Start a project</p>
+          <p class="kicker"><span class="sq"></span>Start a project</p>
           <h2>Let's talk<br>about <em>your idea.</em></h2>
           <p>Tell us what you have in mind, even if it's rough. We'll reply within one working day with honest next steps, and the first call is free.</p>
           <a class="contact__mail" href="mailto:hello@tapenterprisesystems.com">hello@tapenterprisesystems.com</a>
         </div>
 
-        <form class="form" data-contact novalidate>
+        <form class="form gb" data-contact novalidate>
           <fieldset class="form__chips">
             <legend>What do you need? <span>Pick any</span></legend>
             <div class="chips" data-chips>
@@ -322,7 +397,7 @@
           <label><span>Company <small>(optional)</small></span><input name="company" type="text" autocomplete="organization"></label>
           <label><span>Tell us a bit more</span><textarea name="message" rows="4" required placeholder="What would you like to build, and who is it for?"></textarea></label>
           <div class="form__end">
-            <button class="btn btn--blue btn--lg" type="submit">Send <span class="arrow">→</span></button>
+            <button class="btn btn--glow btn--lg" type="submit">Send <span class="arrow">→</span></button>
             <p class="form__status" role="status" aria-live="polite"></p>
           </div>
         </form>
@@ -340,14 +415,14 @@
         </div>
         <nav class="foot__nav" aria-label="Footer">
           <a href="#services">Services</a>
+          <a href="#who">Who we help</a>
           <a href="#process">Process</a>
           <a href="#promises">Why TAP</a>
-          <a href="#about">About</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </nav>
       </div>
-      <a class="foot__mark" href="#top" aria-label="Back to top">TAP<i></i></a>
+      <a class="foot__mark" href="#top" aria-label="Back to top"><span>TAP</span><i></i></a>
       <div class="foot__bottom">
         <span>© <span data-year>2026</span> TAP Enterprise Systems LLP</span>
         <span>Digital Products · Applications · Platforms · Technology Solutions</span>
