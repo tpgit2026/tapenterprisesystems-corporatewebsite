@@ -29,7 +29,7 @@
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
   $$('.hero .rise').forEach((el, i) => el.style.setProperty('--d', `${i * .08}s`));
-  $$('.rise, .prod__art').forEach(el => io.observe(el));
+  $$('.rise').forEach(el => io.observe(el));
 
   /* ---------- Tap pad ---------- */
   const pad = $('[data-pad]');
