@@ -53,3 +53,12 @@ DNS records at the domain registrar:
 | CNAME | www         | tpgit2026.github.io |
 
 GitHub redirects `www.tapenterprisesystems.com` to `tapenterprisesystems.com`.
+
+## Search and AI visibility
+
+- Every page has a unique title and description, canonical URL, Open Graph/Twitter tags and JSON-LD structured data (Organization/ProfessionalService, WebSite, Service, Article, FAQPage, BreadcrumbList). If you add a page, add it to `sitemap.xml`, `llms.txt` and `llms-full.txt` too.
+- `robots.txt` explicitly welcomes search engines and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others).
+- `llms.txt` is a short, factual summary for AI assistants; `llms-full.txt` holds the full text of the service and guide pages.
+- `.github/workflows/indexnow.yml` pings IndexNow (Bing, Yandex and others, which also feed ChatGPT search and Copilot) on every push to `main`. The key file is `ac0065bb972c4d21acd0c1f2cc053970.txt` at the site root; don't delete it.
+- When the company gets LinkedIn, Google Business Profile, Clutch or similar profiles, add their URLs to `sameAs` in the Organization JSON-LD in `index.html`.
+- Social preview image: `assets/og-image.png` (1200×630).

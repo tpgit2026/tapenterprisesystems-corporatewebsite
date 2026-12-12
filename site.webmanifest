@@ -1,0 +1,14 @@
+{
+  "name": "TAP Enterprise Systems, The Applications People",
+  "short_name": "TAP",
+  "description": "Digital Products, Applications, Platforms and Technology Solutions. For People. For Business. For Everyone.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#06080b",
+  "theme_color": "#06080b",
+  "icons": [
+    { "src": "/assets/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/assets/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/assets/logo-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

@@ -1,0 +1,26 @@
+# Tells Bing, Yandex, Seznam, Naver and other IndexNow search engines (and the AI
+# assistants that use their indexes, such as ChatGPT search and Copilot) that the
+# site changed, so new pages are crawled within hours instead of weeks.
+name: Ping search engines (IndexNow)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for GitHub Pages to publish
+        run: sleep 120
+      - name: Submit every URL in the sitemap
+        env:
+          KEY: ac0065bb972c4d21acd0c1f2cc053970
+        run: |
+          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -E 's#</?loc>##g' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          BODY=$(printf '{"host":"tapenterprisesystems.com","key":"%s","keyLocation":"https://tapenterprisesystems.com/%s.txt","urlList":%s}' "$KEY" "$KEY" "$URLS")
+          echo "$BODY"
+          curl -sS -o /dev/stderr -w "IndexNow status: %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"

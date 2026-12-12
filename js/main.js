@@ -12,7 +12,7 @@
   const nav = $('.nav');
   addEventListener('scroll', () => nav.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
 
-  const navLinks = $$('.nav__links a');
+  const navLinks = $$('.nav__links a').filter(a => a.hash && a.pathname === location.pathname);
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-current', a.hash === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
