@@ -672,3 +672,9 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
 }
 .idea__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
 .note__more { margin-top: 36px; }
+.tblw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tblw .tbl { min-width: 520px; }
+.prose small { font-size: 14px; color: var(--muted); }
+.tblw .tbl:has(th:nth-child(4)) { min-width: 680px; }
+.prose .related__list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+@media (max-width: 700px) { .tbl th, .tbl td { padding: 14px 12px; } .tblw { margin-inline: -24px; padding-inline: 24px; } }
