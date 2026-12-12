@@ -15,6 +15,10 @@ assets/           Logo and favicon (SVG)
 robots.txt, sitemap.xml
 ```
 
+## Releasing changes
+
+GitHub Pages lets browsers cache CSS and JS for 10 minutes. When you change `css/styles.css` or a file in `js/`, update the `?v=` number on its `<link>` or `<script>` tag in `index.html` (and the stylesheet in `404.html`). Browsers then fetch the new file straight away instead of mixing a new page with old styles.
+
 ## Run locally
 
 ```bash
