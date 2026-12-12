@@ -125,7 +125,7 @@ When off-the-shelf tools don't fit and spreadsheets have taken over, TAP Enterpr
 - ERP systems: Purchasing, inventory, production, sales, billing and GST invoicing in one system.
 - CRM and sales tools: Leads, quotes, follow-ups and customer history, shaped to your sales process.
 - Operations platforms: Job tracking, scheduling, field service, dispatch and approvals.
-- Dashboards and integrations: Live numbers and connections to the tools you already use, such as accounting, payments, WhatsApp and email.
+- Dashboards and integrations: Live numbers and connections to the tools you already use.
 
 ### Industries
 Retail and distribution, clinics and healthcare, manufacturing, professional and field services, education, logistics and startups. These are examples. We build for any business with a process that software can make easier.
@@ -137,7 +137,7 @@ Q: Should we buy off-the-shelf software or build custom?
 A: If a ready-made product fits 90% of how you work, buy it, and we'll tell you so. Custom software makes sense when your process is what sets you apart, or when you're paying for several tools that don't talk to each other.
 
 Q: Can you connect our existing tools?
-A: Yes. We integrate accounting software, payment gateways, e-commerce platforms, WhatsApp, email and most systems that have an API.
+A: Yes. We can connect the tools you already use, such as accounting software, payment gateways and e-commerce platforms, where they offer a way to connect.
 
 Q: Can you modernise an old system?
 A: Yes. We can review what you have and modernise it step by step without stopping day-to-day work.
@@ -215,7 +215,7 @@ A: TAP Enterprise Systems (The Applications People) works with founders who only
 ## What does an app really cost?
 URL: https://tapenterprisesystems.com/guides/app-development-cost/
 
-The honest answer is "it depends", so this guide explains what it depends on. It covers the factors that drive cost, typical budget bands and how to keep your first version affordable.
+The honest answer is "it depends", so this guide explains what it depends on. It covers the factors that drive cost, how to compare quotes, and how to keep your first version affordable.
 
 ### What drives the cost
 - Scope: The number of screens, user types and features. This is the biggest factor by far.
@@ -225,13 +225,8 @@ The honest answer is "it depends", so this guide explains what it depends on. It
 - Design depth: Standard components or fully custom design and motion.
 - Security and compliance: Health, finance and personal data need extra care.
 
-### Typical budget bands
-These are indicative ranges to help you plan, not a price list. Every project gets its own written scope and fixed quote.
-BudgetWhat it usually covers
-- Under ₹2 lakh: A clickable prototype, or a small internal tool or app.
-- ₹2–5 lakh: A focused first version (MVP) of a web or mobile app with one main user journey.
-- ₹5–15 lakh: A full app on web and mobile, with an admin panel, payments and integrations.
-- ₹15 lakh and above: Business platforms such as ERP or CRM, marketplaces, and products delivered in several stages.
+### How to compare quotes
+Quotes for the same idea can differ a lot, usually because each team has assumed a different scope. Ask every team to quote against the same written scope, and check what's included: design, testing, an admin panel, app store publishing, hosting setup and support after launch. Check who owns the code, too. A cheaper quote that leaves these out often costs more in the end.
 
 ### How to keep it affordable
 - Start with the smallest useful version and add features based on real usage.
@@ -244,7 +239,7 @@ BudgetWhat it usually covers
 Our project profile takes 1–3 minutes. After a free call we send a written scope with a fixed quote, so you know the full cost before any work starts.
 
 Q: How much does it cost to make an app in India?
-A: A focused first version of an app commonly falls between ₹2 and ₹5 lakh, and fuller apps with admin, payments and integrations between ₹5 and ₹15 lakh. Scope is the biggest factor. TAP gives a fixed quote after a free call.
+A: It depends mainly on scope: the number of screens, user types, platforms and integrations. A focused first version costs far less than a full product. TAP gives a written scope and fixed quote after a free call.
 
 Q: Are there ongoing costs after launch?
 A: Yes. Plan for hosting, app store fees, third-party services and a support plan for updates and fixes. We explain these upfront.
@@ -337,7 +332,7 @@ Q: How long does it take to build an MVP?
 A: A focused MVP usually takes 6 to 12 weeks to design and build, after 2 to 3 weeks of scoping and prototyping.
 
 Q: How much does an MVP cost?
-A: In India, a focused MVP of a web or mobile app commonly costs ₹2 to ₹5 lakh, depending on scope. See our app development cost guide for what drives the price.
+A: It depends on scope, which is why a tightly scoped MVP is the most affordable way to start. See our app development cost guide for what drives the price, or ask TAP for a fixed quote.
 
 
 ## Freelancer, agency or in-house?
@@ -496,25 +491,25 @@ Phone-only appointments, no-shows and paper records cost clinics time and patien
 ### First version and later
 First versionLater
 - Online booking with doctor schedules: Video consultations
-- SMS or WhatsApp reminders: Loyalty and health packages
+- Appointment reminders: Loyalty and health packages
 - Patient profiles and visit history: Lab and pharmacy integrations
-- Billing and payments: Multi-branch analytics
-- Simple admin dashboard: Health records integrations (such as ABDM)
+- Billing and payments: Advanced analytics
+- Simple admin dashboard: Multi-branch management
 
 ### Keeping patient data safe
 Health data is among the most sensitive personal data there is. A clinic app should encrypt data, give each role only the access it needs, keep an audit trail of who viewed what, take regular backups, and collect clear patient consent in line with India's Digital Personal Data Protection Act. These are part of the build, not extras.
 
-### Cost and timeline
-A focused first version, with booking, reminders, patient profiles, billing and an admin panel, typically falls in the ₹5–15 lakh band and takes around 8 to 12 weeks after a short prototype phase. A booking-only app for a single clinic can cost less. See our cost guide.
+### Timeline and cost
+A focused first version, with booking, reminders, patient profiles, billing and an admin panel, takes around 8 to 12 weeks after a short prototype phase. Cost depends on scope; a booking-only app for a single clinic is much smaller than a multi-branch system. We send a written scope and fixed quote after a free call. See our cost guide for what drives the price.
 
 ### Build or buy?
 Ready-made clinic software works well for many single practices. A custom app makes sense when you run several branches, offer specialised services, want your own branded patient app, or need it to fit how your clinic actually works. Read custom vs off-the-shelf.
 
-Q: How much does a clinic booking app cost in India?
-A: A focused clinic app with booking, reminders, patient profiles, billing and an admin panel typically costs ₹5–15 lakh. A simpler booking-only app costs less. TAP gives a fixed quote after a free call.
+Q: How much does a clinic booking app cost?
+A: It depends on scope: the number of doctors and branches, and features such as billing, records and video consultations. A booking-only app is much smaller than a full practice system. TAP gives a written scope and fixed quote after a free call.
 
-Q: Can patients book through WhatsApp?
-A: Yes. Reminders and booking links can be sent through WhatsApp using the WhatsApp Business Platform, alongside the app.
+Q: How long does it take to build a clinic app?
+A: A focused first version usually takes around 8 to 12 weeks after a short prototype phase.
 
 Q: Who can build a custom app for my clinic?
 A: TAP Enterprise Systems, The Applications People, builds booking, patient and practice-management apps for clinics, hospitals and diagnostic centres, with security and data protection built in.
@@ -523,7 +518,7 @@ A: TAP Enterprise Systems, The Applications People, builds booking, patient and 
 ## An ordering app for your dealers.
 URL: https://tapenterprisesystems.com/guides/distributor-dealer-ordering-app/
 
-If your dealers and retailers order by WhatsApp, phone and paper, orders get lost, prices get mixed up and nobody knows what's really in stock. A dealer ordering app fixes that. This guide covers what to build, how it connects to your accounts, and what it costs.
+If your dealers and retailers order by WhatsApp, phone and paper, orders get lost, prices get mixed up and nobody knows what's really in stock. A dealer ordering app fixes that. This guide covers what to build, how long it takes, and how to get dealers using it.
 
 ### What changes with an ordering app
 - Dealers order any time from a catalogue with their own prices and schemes.
@@ -536,7 +531,7 @@ If your dealers and retailers order by WhatsApp, phone and paper, orders get los
 - Dealer app: Catalogue, dealer-specific pricing and schemes, quick reorder, order tracking, invoices and outstanding balance.
 - Sales rep app: Beat plans, visit check-ins, orders on behalf of retailers, collections and targets, with offline mode for poor signal.
 - Back office: Order approval, stock, dispatch, credit control, GST invoicing and reports.
-- Integrations: Connects to Tally, your ERP, payment gateways and WhatsApp for order updates.
+- Order updates: Confirmations, dispatch alerts and invoices sent to dealers automatically.
 
 ### First version and later
 First versionLater
@@ -544,22 +539,19 @@ First versionLater
 - Dealer-specific prices and schemes: Rewards and loyalty points
 - Order approval and dispatch status: Route planning for deliveries
 - Credit limits and outstanding balances: Demand forecasting
-- Sync with Tally or your ERP: Multi-warehouse optimisation
+- Order and sales reports: Multi-warehouse optimisation
 
-### Cost and timeline
-A dealer ordering app with a back office and Tally or ERP sync typically falls in the ₹5–15 lakh band, and the first version takes around 8 to 12 weeks. Adding a sales rep app with offline mode adds to scope. We start with the channel that brings in most of your orders.
+### Timeline and cost
+A first version of a dealer ordering app with a back office takes around 8 to 12 weeks. Adding a sales rep app with offline mode adds to scope. We start with the channel that brings in most of your orders. We send a written scope and fixed quote after a free call.
 
 ### Getting dealers to use it
 Adoption matters as much as features. Keep ordering faster than a WhatsApp message, preload each dealer's usual items, train your top dealers first, and offer a small incentive for ordering in the app during the first months.
-
-Q: Can a dealer ordering app work with Tally?
-A: Yes. Orders, invoices, stock and outstanding balances can sync with Tally or most ERPs, so your accounts team keeps working the way it does today.
 
 Q: Does the sales rep app work without internet?
 A: It can. Offline mode lets reps take orders with poor signal and sync when they're back online.
 
 Q: Who builds B2B ordering apps for distributors?
-A: TAP Enterprise Systems, The Applications People, builds dealer ordering apps, sales rep apps and distribution back offices that connect to Tally and ERPs.
+A: TAP Enterprise Systems, The Applications People, builds dealer ordering apps, sales rep apps and distribution back offices.
 
 
 ## An app for your field team.
@@ -577,7 +569,7 @@ Installation, repair and maintenance businesses lose money to missed jobs, lost 
 ### The apps involved
 - Technician app: Today's jobs, directions, checklists, photos, parts used, customer signature and payment collection, with offline mode.
 - Office dashboard: Job booking, scheduling and dispatch, live status, AMC and warranty tracking, quotes and invoices.
-- Customer updates: Booking confirmations, technician on-the-way alerts and invoices by WhatsApp or SMS, plus a simple customer portal.
+- Customer updates: Booking confirmations, technician on-the-way alerts and invoices sent automatically, plus a simple customer portal.
 - Reports: Jobs per technician, first-time fix rate, revenue by service and AMC renewals due.
 
 ### First version and later
@@ -588,8 +580,8 @@ First versionLater
 - Invoices and payment collection: Accounting integration
 - AMC and renewal reminders: Performance incentives for technicians
 
-### Cost and timeline
-A first version with a technician app, office dashboard, invoicing and AMC tracking typically falls in the ₹5–15 lakh band and takes around 8 to 12 weeks. Smaller teams can start with a simpler job tracker for less. See the cost guide.
+### Timeline and cost
+A first version with a technician app, office dashboard, invoicing and AMC tracking takes around 8 to 12 weeks. Smaller teams can start with a simpler job tracker. We send a written scope and fixed quote after a free call. See the cost guide for what drives the price.
 
 Q: Does a field service app work offline?
 A: It should. Technicians often work in basements and remote sites, so the app stores jobs and updates on the phone and syncs when the signal returns.
@@ -617,10 +609,10 @@ Many factories still plan production on whiteboards and track it in spreadsheets
 - Quality and dispatch: Inspection checklists, batch records, packing and dispatch with GST documents.
 
 ### Start small, then grow
-The fastest results usually come from one area first, such as order tracking from receipt to dispatch, or material planning. Once the team trusts it, add the next module. Each stage has its own fixed quote, and the system connects to Tally or your existing ERP rather than replacing everything at once.
+The fastest results usually come from one area first, such as order tracking from receipt to dispatch, or material planning. Once the team trusts it, add the next module. Each stage has its own fixed quote, so you never have to replace everything at once.
 
-### Cost and timeline
-A first module, such as order and production tracking with a shop-floor app, typically falls in the ₹5–15 lakh band and takes 8 to 12 weeks. A complete manufacturing platform is usually ₹15 lakh and above, delivered in stages. See custom software and ERP.
+### Timeline and cost
+A first module, such as order and production tracking with a shop-floor app, takes around 8 to 12 weeks. A complete manufacturing platform is delivered in stages over several months. We send a written scope and fixed quote after a free call. See custom software and ERP.
 
 Q: Do operators need training to use a shop-floor app?
 A: Very little if it's designed well. Screens should have large buttons, few steps and local language labels where needed, so operators can use them with gloves on and minimal typing.
@@ -636,9 +628,9 @@ Launch is the start, not the finish. Every live app has running costs and needs 
 
 ### The running costs
 CostWhat it is
-- Hosting: Servers, database, storage and backups. Small apps can start at a few thousand rupees a month and grow with usage.
+- Hosting: Servers, database, storage and backups. Small apps start small, and costs grow with usage.
 - App store fees: Apple Developer Program: US$99 a year. Google Play: a one-time US$25 registration.
-- Third-party services: SMS, WhatsApp messages, email, maps, payment gateway fees and similar, usually priced by use.
+- Third-party services: SMS, email, maps, payment gateway fees and similar, usually priced by use.
 - Domain and certificates: Small yearly costs for your domain and related services.
 
 ### The maintenance work
@@ -672,7 +664,7 @@ A good brief gets you better ideas, more accurate quotes and fewer surprises. It
 - The core journey. The main thing a user does, step by step.
 - Must-haves and nice-to-haves. Two separate lists. Be honest about which is which.
 - Platforms. Mobile, web or both, and whether you need a website for the app.
-- Existing tools. Anything it must connect to, such as Tally, payment gateways or WhatsApp.
+- Existing tools. Anything it must connect to, such as accounting software or payment gateways.
 - Timing. Any real deadline and why it matters.
 - Budget range. Even a rough range helps a good team suggest the right first version.
 
