@@ -31,4 +31,20 @@ Then open http://localhost:8000.
 
 ## Hosting
 
-Any static host works: GitHub Pages, Netlify, Vercel, Cloudflare Pages or S3. Point the `tapenterprisesystems.com` DNS records to the host you choose. On GitHub Pages, also add a `CNAME` file containing `www.tapenterprisesystems.com`.
+The site is served by **GitHub Pages** from the root of the `main` branch. The `CNAME` file sets the custom domain to `tapenterprisesystems.com`, and `.nojekyll` makes GitHub serve the files exactly as they are.
+
+DNS records at the domain registrar:
+
+| Type  | Name / Host | Value |
+|-------|-------------|-------|
+| A     | @           | 185.199.108.153 |
+| A     | @           | 185.199.109.153 |
+| A     | @           | 185.199.110.153 |
+| A     | @           | 185.199.111.153 |
+| AAAA  | @           | 2606:50c0:8000::153 |
+| AAAA  | @           | 2606:50c0:8001::153 |
+| AAAA  | @           | 2606:50c0:8002::153 |
+| AAAA  | @           | 2606:50c0:8003::153 |
+| CNAME | www         | tpgit2026.github.io |
+
+GitHub redirects `www.tapenterprisesystems.com` to `tapenterprisesystems.com`.
