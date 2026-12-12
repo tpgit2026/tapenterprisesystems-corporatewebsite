@@ -29,7 +29,8 @@ Then open http://localhost:8000.
 
 ## Before going live
 
-- **Contact email:** the form opens the visitor's email app, addressed to `hello@tapenterprisesystems.com`. Change that address in `index.html` and `js/main.js` if needed, or connect the form to a service such as Formspree.
+- **Enquiries:** the full-screen project profile (`js/profile.js`) sends every enquiry straight to `tejas@tapenterprisesystems.com` through [FormSubmit](https://formsubmit.co). The very first submission triggers a one-time **Activate Form** email to that inbox: click it once, and every later enquiry arrives as a neat table. Visitors also get an automatic "we've received it" email. If sending ever fails, visitors are offered their own email app with the brief filled in, so no enquiry is lost.
+- **Hiding the inbox address (optional):** after activation, FormSubmit gives you a random alias. Put it in place of the address in `ENDPOINT` in `js/profile.js`.
 - **Social preview image:** `index.html` refers to `assets/og-image.png`, which doesn't exist yet. Add a 1200×630 image at that path.
 - **Products section:** "TAP ERP – Coming soon" is placeholder copy. Edit or remove it.
 

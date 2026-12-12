@@ -2,19 +2,49 @@
    Answers stay in the visitor's browser and are sent as an email they review first. */
 (() => {
   'use strict';
-  const TO = 'hello@tapenterprisesystems.com';
+  const TO = 'tejas@tapenterprisesystems.com';
+  // Briefs are delivered straight to TO through FormSubmit (formsubmit.co).
+  // After FormSubmit's one-time activation email, you can swap the address in this URL
+  // for the random alias FormSubmit gives you, so the inbox isn't visible in the page source.
+  const ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
   const KEY = 'tap-profile-v1';
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  const idea = a => a.start === 'idea';
-  const biz = a => a.start === 'business';
-  const prod = a => a.start === 'product';
+  const guided = a => a.way === 'guided';
+  const free = a => a.way === 'free';
+  const byEmail = a => a.way === 'email';
+  const idea = a => guided(a) && a.start === 'idea';
+  const biz = a => guided(a) && a.start === 'business';
+  const prod = a => guided(a) && a.start === 'product';
 
   /* ---------- The questions ---------- */
   const QUESTIONS = [
-    { id: 'start', type: 'single', label: 'Starting point', section: 'You',
+    { id: 'way', type: 'single', label: 'Looking for', section: 'Welcome',
+      q: 'What are you looking for?',
+      hint: 'However you like to work, it all lands with a real person at TAP.',
+      options: [
+        { v: 'guided', l: 'Help me shape it', d: 'A few quick questions, about 3 minutes. Recommended.' },
+        { v: 'free', l: 'I\'ll write my requirement', d: 'Describe it in your own words, in one go.' },
+        { v: 'email', l: 'I\'d rather talk over email', d: 'Leave your details and we\'ll email you first.' },
+      ] },
+
+    /* --- Write it yourself --- */
+    { id: 'requirement', type: 'text', when: free, label: 'Requirement', section: 'Your requirement',
+      q: 'Tell us what you need.',
+      hint: 'What you want to build, who it\'s for, and anything you already know: deadlines, budget, tools you use. As much or as little as you like.',
+      placeholder: 'We are looking for…',
+      big: true },
+
+    /* --- Email instead --- */
+    { id: 'note', type: 'text', when: byEmail, optional: true, label: 'Note', section: 'Email',
+      q: 'Anything we should know before we write?',
+      hint: 'Optional. A line about your idea or business helps us send a useful first email.',
+      placeholder: 'I\'m thinking about…' },
+
+    /* --- Guided --- */
+    { id: 'start', type: 'single', when: guided, label: 'Starting point', section: 'You',
       q: 'Where are you starting from?',
       hint: 'There is no wrong answer. Plenty of great products started as one sentence.',
       options: [
@@ -110,7 +140,7 @@
       ] },
 
     /* --- Everyone --- */
-    { id: 'build', type: 'multi', label: 'What to build', section: 'The project',
+    { id: 'build', when: guided, type: 'multi', label: 'What to build', section: 'The project',
       q: 'What do you picture us building?',
       hint: 'Not sure? Pick that. Helping you decide is part of our job.',
       options: [
@@ -122,7 +152,7 @@
         { v: 'AI features', l: 'AI features' },
         { v: 'Not sure, help me decide', l: 'Not sure, help me decide' },
       ] },
-    { id: 'users', type: 'single', label: 'Who uses it', section: 'The project',
+    { id: 'users', when: guided, type: 'single', label: 'Who uses it', section: 'The project',
       q: 'Who will use it every day?',
       options: [
         { v: 'Mostly me', l: 'Mostly me', d: 'A tool for myself or a partner.' },
@@ -130,12 +160,12 @@
         { v: 'The whole company', l: 'The whole company', d: 'Several teams or locations.' },
         { v: 'Customers or the public', l: 'Customers or the public', d: 'Hundreds or thousands of people.' },
       ] },
-    { id: 'success', type: 'text', optional: true, label: 'Success looks like', section: 'The project',
+    { id: 'success', when: guided, type: 'text', optional: true, label: 'Success looks like', section: 'The project',
       q: 'A year from now, what would make this a success?',
       hint: 'Optional, but it\'s the answer we learn the most from.',
       placeholder: 'We\'d have…',
       examples: ['Orders processed in half the time', '1,000 paying users', 'Month-end closing in a day, not a week'] },
-    { id: 'timeline', type: 'single', label: 'Timeline', section: 'The project',
+    { id: 'timeline', when: guided, type: 'single', label: 'Timeline', section: 'The project',
       q: 'When would you like to have it?',
       options: [
         { v: 'As soon as possible', l: 'As soon as possible', d: 'Within a month or two.' },
@@ -143,7 +173,7 @@
         { v: 'In 4–6 months', l: 'In 4–6 months' },
         { v: 'Flexible', l: 'I\'m flexible', d: 'Getting it right matters more.' },
       ] },
-    { id: 'budget', type: 'single', label: 'Budget', section: 'The project',
+    { id: 'budget', when: guided, type: 'single', label: 'Budget', section: 'The project',
       q: 'Do you have a budget in mind?',
       hint: 'This only helps us suggest the right approach. It\'s never a commitment.',
       options: [
@@ -154,8 +184,8 @@
         { v: 'Not sure yet', l: 'Not sure yet', d: 'Help me work out what\'s sensible.' },
       ] },
     { id: 'contact', type: 'contact', label: 'Contact', section: 'You',
-      q: 'Last one. How do we reach you?',
-      hint: 'We reply within one working day. No spam, no sharing your details.' },
+      q: a => byEmail(a) ? 'Where should we email you?' : 'Last one. How do we reach you?',
+      hint: 'Your email is required so we can reply. We answer within one working day. No spam, and we never share your details.' },
   ];
 
   /* ---------- Build the overlay ---------- */
@@ -222,7 +252,8 @@
 
   const renderProgress = () => {
     // before the first answer, show the length of a typical path rather than the short starting list
-    const f = answers.start ? flow() : QUESTIONS.filter(q => !q.when || q.when({ start: 'business' }));
+    const known = answers.way && (answers.way !== 'guided' || answers.start);
+    const f = known ? flow() : QUESTIONS.filter(q => !q.when || q.when({ way: 'guided', start: 'business' }));
     root.classList.toggle('is-review', mode !== 'ask');
     progress.innerHTML = f.map((q, i) => `<i class="${i < idx || mode === 'review' ? 'done' : ''} ${i === idx && mode === 'ask' ? 'now' : ''}"></i>`).join('');
     count.textContent = mode === 'ask' ? `${String(idx + 1).padStart(2, '0')} / ${String(f.length).padStart(2, '0')}` : mode === 'review' ? 'Review' : 'Sent';
@@ -230,16 +261,17 @@
 
   const renderQuestion = dir => {
     const f = flow(); const q = f[idx]; const v = answers[q.id];
+    const qText = typeof q.q === 'function' ? q.q(answers) : q.q;
     let body = '';
     if (q.type === 'single' || q.type === 'multi') {
-      body = `<div class="pf__opts ${q.options.some(o => o.d) ? '' : 'pf__opts--compact'}" role="${q.type === 'single' ? 'radiogroup' : 'group'}" aria-label="${esc(q.q)}">` +
+      body = `<div class="pf__opts ${q.options.some(o => o.d) ? '' : 'pf__opts--compact'}" role="${q.type === 'single' ? 'radiogroup' : 'group'}" aria-label="${esc(qText)}">` +
         q.options.map((o, i) => {
           const on = q.type === 'single' ? v === o.v : (v || []).includes(o.v);
           return `<button type="button" class="pf__opt" role="${q.type === 'single' ? 'radio' : 'checkbox'}" aria-checked="${on}" data-v="${esc(o.v)}">
             <kbd>${letter(i)}</kbd><span><b>${esc(o.l)}</b>${o.d ? `<small>${esc(o.d)}</small>` : ''}</span><i class="pf__tick" aria-hidden="true"></i></button>`;
         }).join('') + '</div>';
     } else if (q.type === 'text') {
-      body = `<textarea class="pf__text" rows="2" placeholder="${esc(q.placeholder || '')}" aria-label="${esc(q.q)}">${esc(v || '')}</textarea>` +
+      body = `<textarea class="pf__text${q.big ? ' pf__text--big' : ''}" rows="${q.big ? 5 : 2}" placeholder="${esc(q.placeholder || '')}" aria-label="${esc(qText)}">${esc(v || '')}</textarea>` +
         (q.examples ? `<div class="pf__ex"><span>Need a nudge?</span>${q.examples.map(e => `<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>` : '');
     } else if (q.type === 'contact') {
       const c = v || {};
@@ -252,7 +284,7 @@
     }
     stage.innerHTML = `<div class="pf__q ${dir < 0 ? 'from-top' : ''}">
         <p class="pf__section"><span class="sq"></span>${esc(q.section)}</p>
-        <h2>${esc(q.q)}</h2>
+        <h2>${esc(qText)}</h2>
         ${q.hint ? `<p class="pf__hint">${esc(q.hint)}</p>` : ''}
         ${body}
       </div>`;
@@ -260,7 +292,7 @@
     next.innerHTML = idx === f.length - 1 ? 'Review my brief <span class="arrow">→</span>' : (q.optional && !answers[q.id] ? 'Skip <span class="arrow">→</span>' : 'Continue <span class="arrow">→</span>');
     tip.innerHTML = q.type === 'single' ? 'Press <kbd>A</kbd>–<kbd>' + letter(q.options.length - 1) + '</kbd> to choose'
       : q.type === 'multi' ? 'Pick any, then press <kbd>Enter</kbd>'
-      : q.type === 'text' ? '<kbd>Enter</kbd> to continue · <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line' : '<kbd>Enter</kbd> to continue';
+      : q.type === 'text' ? (q.big ? '<kbd>Ctrl</kbd>+<kbd>Enter</kbd> to continue' : '<kbd>Enter</kbd> to continue · <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line') : '<kbd>Enter</kbd> to continue';
     updateNext();
     bind(q);
     renderProgress();
@@ -284,7 +316,10 @@
       const t = $('.pf__text', stage);
       const fit = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
       t.addEventListener('input', () => { answers[q.id] = t.value; save(); fit(); updateNext(); renderBrief(); });
-      t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(1); } });
+      t.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        if (q.big ? (e.metaKey || e.ctrlKey) : !e.shiftKey) { e.preventDefault(); go(1); }
+      });
       $$('[data-ex]', stage).forEach(b => b.addEventListener('click', () => { t.value = b.dataset.ex; t.dispatchEvent(new Event('input')); t.focus(); }));
       requestAnimationFrame(fit);
     }
@@ -298,7 +333,7 @@
 
   const choose = (q, val) => {
     if (q.type === 'single') {
-      const changedPath = q.id === 'start' && answers.start !== val;
+      const changedPath = (q.id === 'start' || q.id === 'way') && answers[q.id] !== val;
       answers[q.id] = val;
       $$('.pf__opt', stage).forEach(b => b.setAttribute('aria-checked', b.dataset.v === val));
       if (changedPath) renderProgress();
@@ -322,6 +357,7 @@
       stage.firstElementChild.classList.remove('shake'); void stage.offsetWidth; stage.firstElementChild.classList.add('shake');
       return;
     }
+    if (dir > 0 && q.optional && !(q.id in answers)) { answers[q.id] = ''; save(); }
     if (dir > 0 && idx === f.length - 1) return review();
     idx = Math.min(Math.max(idx + dir, 0), f.length - 1);
     renderQuestion(dir);
@@ -330,7 +366,7 @@
   /* ---------- Review & send ---------- */
   const briefText = () => {
     const f = flow();
-    const lines = ['PROJECT PROFILE (sent from tapenterprisesystems.com)', ''];
+    const lines = ['NEW ENQUIRY (sent from tapenterprisesystems.com)', ''];
     f.filter(q => q.type !== 'contact').forEach(q => { const d = display(q, answers[q.id]); if (d) lines.push(`${q.label}: ${d}`); });
     const c = answers.contact || {};
     lines.push('', `Name: ${c.name || ''}`, `Email: ${c.email || ''}`);
@@ -345,10 +381,11 @@
     stage.innerHTML = `<div class="pf__q pf__review">
         <p class="pf__section"><span class="sq"></span>Review</p>
         <h2>Here's your brief. <em class="shine">Looks good?</em></h2>
-        <p class="pf__hint">Click any answer to change it. When you send, your email app opens with everything filled in, so you can read it before it goes.</p>
+        <p class="pf__hint">Click any answer to change it. When you press send, it goes straight to the TAP team, and you'll get a copy by email.</p>
         <ol class="pf__sum">${f.map((q, i) => `<li><button type="button" data-i="${i}"><span>${esc(q.label)}</span><b>${esc(display(q, answers[q.id]) || '—')}</b><i>Edit</i></button></li>`).join('')}</ol>
         <div class="pf__actions">
           <button type="button" class="btn btn--glow btn--lg" data-send>Send to TAP <span class="arrow">→</span></button>
+          <input type="text" name="_honey" class="pf__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="button" class="btn btn--line" data-copy>Copy brief</button>
         </div>
         <p class="pf__status" role="status" aria-live="polite"></p>
@@ -367,36 +404,79 @@
     setTimeout(() => $('[data-send]', stage).focus({ preventScroll: true }), 60);
   };
 
-  const send = () => {
+  const payload = () => {
     const c = answers.contact || {};
-    const subject = `Project profile: ${c.name || 'New enquiry'}${c.company ? ', ' + c.company : ''}`;
-    location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(briefText())}`;
+    const data = {
+      _subject: `${byEmail(answers) ? 'Email request' : 'New enquiry'}: ${c.name || 'Website visitor'}${c.company ? ', ' + c.company : ''}`,
+      _template: 'table',
+      _captcha: 'false',
+      _autoresponse: `Hi ${(c.name || '').split(' ')[0] || 'there'}, thank you for getting in touch with TAP Enterprise Systems. We've received your message and a real person will reply within one working day. — The TAP team`,
+      name: c.name || '', email: c.email || '',
+    };
+    if (c.phone) data.phone = c.phone;
+    if (c.company) data.company = c.company;
+    flow().filter(q => q.type !== 'contact').forEach(q => { const d = display(q, answers[q.id]); if (d) data[q.label] = d; });
+    data._honey = ($('.pf__hp', stage) || {}).value || '';
+    return data;
+  };
+
+  const thanks = () => {
+    const c = answers.contact || {};
+    const first = esc((c.name || '').split(' ')[0] || 'friend');
     mode = 'done';
     stage.innerHTML = `<div class="pf__q pf__done">
         <div class="pf__done-mark" aria-hidden="true"><i></i></div>
-        <h2>Thank you, ${esc((c.name || '').split(' ')[0] || 'friend')}. <em class="shine">We're on it.</em></h2>
-        <p class="pf__hint">Your email app should have opened with your brief. Press send there and it's with us. If nothing opened, write to <a href="mailto:${TO}">${TO}</a> or use “Back” to copy your brief.</p>
+        <h2>Thank you, ${first}. <em class="shine">It's with us.</em></h2>
+        <p class="pf__hint">${byEmail(answers)
+          ? `We'll email you at <b>${esc(c.email)}</b> within one working day. If you'd like to start now, write to <a href="mailto:${TO}">${TO}</a>.`
+          : `Your ${free(answers) ? 'requirement' : 'brief'} has reached the TAP team, and a copy is on its way to <b>${esc(c.email)}</b>.`}</p>
         <ol class="pf__next-steps">
-          <li><b>Within one working day</b><span>A real person reads your brief and replies.</span></li>
+          <li><b>Within one working day</b><span>A real person reads it and replies.</span></li>
           <li><b>A free first call</b><span>We ask follow-up questions and share first ideas.</span></li>
           <li><b>A written scope and fixed quote</b><span>So you know exactly what you get and what it costs.</span></li>
         </ol>
         <button type="button" class="btn btn--line" data-finish>Back to the website</button>
       </div>`;
     $('[data-finish]', stage).addEventListener('click', close);
-    back.style.visibility = 'visible';
-    back.onclick = null;
+    back.style.visibility = 'hidden';
     renderProgress();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  };
+
+  const send = async () => {
+    const btn = $('[data-send]', stage), st = $('.pf__status', stage);
+    btn.disabled = true; btn.innerHTML = 'Sending… <span class="pf__spin" aria-hidden="true"></span>';
+    st.className = 'pf__status'; st.textContent = '';
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload()),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && String(out.success) === 'true') return thanks();
+      throw new Error(out.message || 'Send failed');
+    } catch (err) {
+      // Fallback: never lose a lead. Offer the visitor's email app with everything filled in.
+      const c = answers.contact || {};
+      const subject = `Enquiry from ${c.name || 'website visitor'}`;
+      const mail = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(briefText())}`;
+      btn.disabled = false; btn.innerHTML = 'Try again <span class="arrow">→</span>';
+      st.className = 'pf__status pf__status--err';
+      st.innerHTML = `We couldn't send that just now. <a href="${mail}">Send it from your email app instead</a>, or copy your brief and write to ${TO}.`;
+    }
   };
 
   /* ---------- Open / close ---------- */
   const open = preset => {
     lastFocus = document.activeElement;
-    if (preset && answers.start !== preset) { answers = { ...answers, start: preset }; save(); }
+    if (preset === 'free' || preset === 'email') answers = { ...answers, way: preset };
+    else if (preset) answers = { ...answers, way: 'guided', start: preset };
+    save();
     mode = 'ask';
     const f = flow();
     // resume at the first unanswered question
-    idx = preset ? 1 : Math.max(0, f.findIndex(q => !answered(q)));
+    idx = Math.max(0, f.findIndex(q => q.optional ? !(q.id in answers) : !answered(q)));
     if (idx < 0 || idx >= f.length) idx = 0;
     next.hidden = false;
     root.hidden = false;
@@ -410,7 +490,7 @@
     document.documentElement.classList.remove('pf-open');
     setTimeout(() => { root.hidden = true; }, 350);
     if (location.hash === '#profile') history.pushState(null, '', location.pathname + location.search);
-    if (mode === 'done') { answers = {}; save(); }
+    if (mode === 'done') { answers = {}; }
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   };
 

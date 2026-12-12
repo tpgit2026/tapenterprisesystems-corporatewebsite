@@ -46,7 +46,7 @@
       b.className = 'key';
       b.setAttribute('aria-label', `Square ${i + 1}`);
       if (T.has(i)) b.classList.add('is-ink');
-      if (i === BLUE) b.classList.add('is-on');
+      if (i === BLUE) b.classList.add('is-dot');
       pad.appendChild(b);
       keys.push(b);
     }
@@ -63,14 +63,14 @@
       const r0 = Math.floor(i / COLS), c0 = i % COLS;
       keys.forEach((k, j) => {
         const d = Math.abs(Math.floor(j / COLS) - r0) + Math.abs(j % COLS - c0);
-        if (!d || k.classList.contains('is-on') || k.classList.contains('is-ink')) return;
+        if (!d || k.classList.contains('is-on') || k.classList.contains('is-ink') || k.classList.contains('is-dot')) return;
         setTimeout(() => { k.classList.add('is-wave'); setTimeout(() => k.classList.remove('is-wave'), 260); }, d * 55);
       });
     };
     const press = (k, i) => {
       k.classList.add('is-down');
       setTimeout(() => k.classList.remove('is-down'), 120);
-      if (!k.classList.contains('is-ink')) k.classList.toggle('is-on');
+      if (!k.classList.contains('is-ink') && !k.classList.contains('is-dot')) k.classList.toggle('is-on');
       wave(i);
       taps++;
       countEl.textContent = taps;
@@ -83,7 +83,7 @@
     if (!reduce) {
       let idle = setInterval(() => {
         if (taps) return clearInterval(idle);
-        const free = keys.filter(k => !k.classList.contains('is-ink') && !k.classList.contains('is-on'));
+        const free = keys.filter(k => !k.classList.contains('is-ink') && !k.classList.contains('is-on') && !k.classList.contains('is-dot'));
         const k = free[Math.floor(Math.random() * free.length)];
         k.classList.add('is-down', 'is-wave');
         setTimeout(() => k.classList.remove('is-down'), 140);
@@ -213,43 +213,4 @@
     onScroll();
   }
 
-  /* ---------- Contact: chips + mailto form ---------- */
-  const form = $('[data-contact]');
-  if (form) {
-    const chips = $$('[data-chips] button', form);
-    chips.forEach(c => c.addEventListener('click', () => c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true')));
-
-    $$('[data-interest]').forEach(btn => btn.addEventListener('click', () => {
-      const m = form.elements.message;
-      if (!m.value.trim()) m.value = `I'd like to hear more about ${btn.dataset.interest}.`;
-      const erp = chips.find(c => c.textContent.startsWith('ERP'));
-      if (erp) erp.setAttribute('aria-pressed', 'true');
-    }));
-
-    const status = $('.form__status', form);
-    const TO = 'hello@tapenterprisesystems.com';
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      let first = null;
-      $$('[required]', form).forEach(f => {
-        const v = f.value.trim();
-        const bad = !v || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-        f.classList.toggle('is-bad', bad);
-        if (bad && !first) first = f;
-      });
-      if (first) { first.focus(); status.className = 'form__status err'; status.textContent = 'Please add your name, email and a few words about the project.'; return; }
-      const d = Object.fromEntries(new FormData(form));
-      const needs = chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.textContent);
-      const subject = `Project enquiry from ${d.name}${d.company ? ', ' + d.company : ''}`;
-      const body = [
-        needs.length ? `Looking for: ${needs.join(', ')}` : '',
-        '', d.message, '', '—',
-        `Name: ${d.name}`, `Email: ${d.email}`, d.company ? `Company: ${d.company}` : '',
-      ].filter((l, i, a) => l !== '' || (i > 0 && a[i - 1] !== '')).join('\n');
-      location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      status.className = 'form__status ok';
-      status.textContent = `Opening your email app. If nothing happens, write to ${TO}.`;
-    });
-    $$('input, textarea', form).forEach(f => f.addEventListener('input', () => f.classList.remove('is-bad')));
-  }
 })();
