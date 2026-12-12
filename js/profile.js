@@ -33,7 +33,7 @@
     /* --- Write it yourself --- */
     { id: 'requirement', type: 'text', when: free, label: 'Requirement', section: 'Your requirement',
       q: 'Tell us what you need.',
-      hint: 'What you want to build, who it\'s for, and anything you already know: deadlines, budget, tools you use. As much or as little as you like.',
+      hint: 'What you want to build, who it\'s for, and anything you already know, such as deadlines or tools you use. As much or as little as you like.',
       placeholder: 'We are looking for…',
       big: true },
 
@@ -172,16 +172,6 @@
         { v: 'In 2–4 months', l: 'In 2–4 months' },
         { v: 'In 4–6 months', l: 'In 4–6 months' },
         { v: 'Flexible', l: 'I\'m flexible', d: 'Getting it right matters more.' },
-      ] },
-    { id: 'budget', when: guided, type: 'single', label: 'Budget', section: 'The project',
-      q: 'Do you have a budget in mind?',
-      hint: 'This only helps us suggest the right approach. It\'s never a commitment.',
-      options: [
-        { v: 'Under ₹2 lakh', l: 'Under ₹2 lakh' },
-        { v: '₹2–5 lakh', l: '₹2–5 lakh' },
-        { v: '₹5–15 lakh', l: '₹5–15 lakh' },
-        { v: '₹15 lakh+', l: '₹15 lakh or more' },
-        { v: 'Not sure yet', l: 'Not sure yet', d: 'Help me work out what\'s sensible.' },
       ] },
     { id: 'contact', type: 'contact', label: 'Contact', section: 'You',
       q: a => byEmail(a) ? 'Where should we email you?' : 'Last one. How do we reach you?',

@@ -641,13 +641,13 @@ CostWhat it is
 - Improvements. New features based on what users actually do.
 
 ### How to budget
-A common rule of thumb is to set aside around 15–20% of the original build cost each year for maintenance and small improvements, plus running costs. A support plan with a fixed monthly fee makes this predictable. Bigger new features are usually quoted separately.
+Plan for two kinds of cost: running costs, which grow with how much the app is used, and maintenance, which depends on how complex the app is and how often you want to improve it. A support plan with a fixed monthly fee makes maintenance predictable. Bigger new features are usually quoted separately. Ask for both to be explained before the build starts.
 
 ### How we handle it
 At TAP we explain running costs before you start, set up hosting and accounts in your name, and offer support plans matched to how critical the app is for your business. Because you own the code, you're free to move support elsewhere at any time.
 
 Q: How much does it cost to maintain an app per year?
-A: Many teams budget around 15–20% of the original build cost per year for maintenance and small improvements, plus running costs such as hosting, app store fees and third-party services.
+A: It depends on how complex the app is, how many people use it and how often you want to improve it. Plan for running costs such as hosting, app store fees and third-party services, plus a support plan for updates and fixes. TAP explains these upfront.
 
 Q: Do I need to update my app every year?
 A: Usually, yes. New versions of iOS and Android, security patches and app store policy changes mean most apps need at least a few updates a year.
