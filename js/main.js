@@ -3,8 +3,21 @@
   'use strict';
   document.documentElement.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // phones and tablets get still light instead of animation (battery, smooth scrolling)
+  const lite = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* ---------- Analytics: Cloudflare Web Analytics (no cookies, no personal data) ----------
+     Paste the site token from Cloudflare > Web Analytics > Add a site, then republish.
+     Left empty, nothing is loaded. */
+  const CF_ANALYTICS_TOKEN = '';
+  if (CF_ANALYTICS_TOKEN && location.hostname.endsWith('tapenterprisesystems.com')) {
+    const b = document.createElement('script');
+    b.defer = true; b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    b.dataset.cfBeacon = JSON.stringify({ token: CF_ANALYTICS_TOKEN });
+    document.head.appendChild(b);
+  }
 
   $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
@@ -63,7 +76,7 @@
         g.addColorStop(1, `rgba(${b.c},0)`);
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
       });
-      if (on && !reduce) raf = requestAnimationFrame(draw);
+      if (on && !reduce && !lite) raf = requestAnimationFrame(draw);
     };
     size(); addEventListener('resize', size);
     canvas.parentElement.addEventListener('pointermove', e => {
@@ -72,20 +85,6 @@
     });
     new IntersectionObserver(([e]) => { on = e.isIntersecting; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(draw); }).observe(canvas);
     raf = requestAnimationFrame(draw);
-  }
-
-  /* ---------- "In plain words": words light up as you read ---------- */
-  const words = $('[data-words]');
-  if (words) {
-    words.innerHTML = words.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
-    const ws = $$('.w', words);
-    const lit = () => {
-      const r = words.getBoundingClientRect();
-      const p = Math.min(Math.max((innerHeight * .85 - r.top) / (r.height + innerHeight * .35), 0), 1);
-      const n = Math.round(p * ws.length * 1.15);
-      ws.forEach((w, i) => w.classList.toggle('on', i < n || reduce));
-    };
-    addEventListener('scroll', lit, { passive: true }); lit();
   }
 
   /* ---------- Who we help: tabs ---------- */

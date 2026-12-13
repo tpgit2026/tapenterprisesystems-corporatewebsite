@@ -5,23 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | TAP Enterprise Systems</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#06080b">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=202612121837">
-  <style>
-    .nf { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-    .nf h1 { display: flex; align-items: flex-end; font-size: clamp(120px, 26vw, 300px); font-weight: 900; letter-spacing: -.06em; line-height: .78; }
-    .nf h1 i { width: .27em; height: .27em; background: var(--blue); margin-left: .05em; }
-    .nf p { margin: 32px 0; font-size: clamp(22px, 3vw, 32px); color: var(--ink); }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=202612130149">
 </head>
 <body>
-  <main class="nf">
-    <div>
-      <h1>404<i></i></h1>
-      <p>This page doesn't exist. <em>The rest of the site does.</em></p>
-      <a class="btn btn--glow btn--lg" href="/">Back to home <span class="arrow">→</span></a>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__in">
+      <a class="mark" href="/" aria-label="TAP Enterprise Systems, home">TAP<i></i></a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="/#services">Services</a>
+        <a href="/idea-to-app/">Idea to app</a>
+        <a href="/app-development/">App development</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+      </nav>
+      <a class="btn btn--line nav__cta" href="/#profile" data-profile>Start a project <span class="sq"></span></a>
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <a href="/#services">Services</a>
+      <a href="/idea-to-app/">Idea to app</a>
+      <a href="/app-development/">App development</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+      <a href="/#profile" class="menu__cta" data-profile>Start a project →</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="phero nf">
+      <div class="glow glow--a" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker rise"><span class="sq"></span>Error 404</p>
+        <h1 class="phero__h rise">This page doesn't exist.<br><em class="shine">The rest of the site does.</em></h1>
+        <p class="phero__lead rise">The link may be old or mistyped. Here are the places most people are looking for.</p>
+        <div class="hero__cta rise">
+          <a class="btn btn--glow btn--lg" href="/">Back to home <span class="arrow">→</span></a>
+          <a class="link" href="/#profile" data-profile>Start a project</a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap prose">
+      <section class="prose__sec">
+        <h2>Popular pages</h2>
+        <div class="related__list">
+          <a class="related__item gb" href="/app-development/"><b>App development</b><span>Mobile and web apps for founders and businesses.</span><i>→</i></a>
+          <a class="related__item gb" href="/idea-to-app/"><b>Idea to app</b><span>Only have an idea? How we take it to a first version.</span><i>→</i></a>
+          <a class="related__item gb" href="/custom-software-development/"><b>Custom software &amp; ERP</b><span>One system for orders, stock, billing and reports.</span><i>→</i></a>
+          <a class="related__item gb" href="/guides/"><b>Guides</b><span>Plain-English guides on planning, costing and building an app.</span><i>→</i></a>
+        </div>
+      </section>
     </div>
   </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__top">
+        <div>
+          <p class="foot__tag">The Applications People</p>
+          <p class="foot__line"><em>For People. For Business. For Everyone.</em></p>
+          <p class="foot__about">TAP Enterprise Systems LLP designs and builds digital products, web and mobile apps, business platforms and technology solutions for founders and businesses.</p>
+        </div>
+        <div class="foot__cols">
+        <nav class="foot__col" aria-label="Services"><p>Services</p><a href="/app-development/">App development</a><a href="/idea-to-app/">Idea to app (MVP)</a><a href="/custom-software-development/">Custom software &amp; ERP</a><a href="/guides/#industry">Apps by industry</a></nav>
+        <nav class="foot__col" aria-label="Guides"><p>Guides</p><a href="/guides/how-to-build-an-app-from-an-idea/">Build an app from an idea</a><a href="/guides/app-development-cost/">What an app costs</a><a href="/guides/how-to-choose-an-app-development-company/">Choosing a dev company</a><a href="/guides/">All guides</a></nav>
+        <nav class="foot__col" aria-label="Company"><p>Company</p><a href="/about/">About TAP</a><a href="/#process">How we work</a><a href="/#faq">FAQ</a><a href="/#contact">Contact</a></nav>
+        </div>
+      </div>
+      <a class="foot__mark" href="/" aria-label="TAP Enterprise Systems, home"><span>TAP</span><i></i></a>
+      <div class="foot__bottom">
+        <span>© <span data-year>2026</span> TAP Enterprise Systems LLP</span>
+        <span>Digital Products · Applications · Platforms · Technology Solutions</span>
+        <a href="mailto:tejas@tapenterprisesystems.com">tejas@tapenterprisesystems.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=202612130149" defer></script>
+  <script src="/js/profile.js?v=202612130149" defer></script>
 </body>
 </html>
