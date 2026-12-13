@@ -28,10 +28,9 @@
   <meta name="twitter:description" content="The terms that apply to your use of tapenterprisesystems.com, the website of TAP Enterprise Systems LLP (The Applications People). Governed by Indian law, with jurisdiction in Bengaluru.">
   <meta name="twitter:image" content="https://tapenterprisesystems.com/assets/og-image.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=202612130206">
+  <link rel="preload" href="/assets/fonts/Archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css?v=202612131038">
+  <link rel="stylesheet" href="/css/styles.css?v=202612131038">
 
   <script type="application/ld+json">
 {
@@ -125,17 +124,18 @@
         <nav class="crumbs rise" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Terms of Use</span></nav>
         <p class="kicker rise"><span class="sq"></span>Legal</p>
         <h1 class="phero__h rise">Terms of <em class="shine">Use</em></h1>
-        <p class="phero__lead rise">The rules for using this website, the guides on it and the project profile. Please read them carefully: by using the website you agree to them.</p>
+        <p class="phero__lead rise">The rules for using this website, the guides on it and the project profile, wherever you are in the world. Please read them carefully: by using the website you agree to them.</p>
         <p class="byline rise"><span>Effective <time datetime="2026-12-13">13 December 2026</time></span><span>Last updated <time datetime="2026-12-13">13 December 2026</time></span><span>See also: <a class="link" href="/privacy/">Privacy Policy</a></span></p>
       </div>
     </section>
 
     <div class="wrap prose legal">
-      <nav class="toc" aria-label="Contents"><p class="kicker"><span class="sq"></span>Contents</p><ol><li><a href="#agreement">1. About these terms</a></li><li><a href="#eligibility">2. Who may use the Website</a></li><li><a href="#information">3. Information on the Website is not advice</a></li><li><a href="#enquiries">4. Enquiries, quotes and our services</a></li><li><a href="#ideas">5. Your ideas and the information you send us</a></li><li><a href="#use">6. Acceptable use</a></li><li><a href="#ip">7. Intellectual property</a></li><li><a href="#feedback">8. Feedback</a></li><li><a href="#third">9. Links and third-party services</a></li><li><a href="#availability">10. Availability and changes to the Website</a></li><li><a href="#disclaimer">11. Disclaimer</a></li><li><a href="#liability">12. Limitation of liability</a></li><li><a href="#indemnity">13. Indemnity</a></li><li><a href="#privacy">14. Privacy</a></li><li><a href="#comms">15. Electronic communications</a></li><li><a href="#termination">16. Suspension and termination</a></li><li><a href="#changes">17. Changes to these Terms</a></li><li><a href="#law">18. Governing law and jurisdiction</a></li><li><a href="#disputes">19. Dispute resolution</a></li><li><a href="#force">20. Events beyond our control</a></li><li><a href="#general">21. General</a></li><li><a href="#contact">22. Contact and grievances</a></li></ol></nav>
+      <nav class="toc" aria-label="Contents"><p class="kicker"><span class="sq"></span>Contents</p><ol><li><a href="#agreement">1. About these terms</a></li><li><a href="#eligibility">2. Who may use the Website</a></li><li><a href="#information">3. Information on the Website is not advice</a></li><li><a href="#enquiries">4. Enquiries, quotes and our services</a></li><li><a href="#ideas">5. Your ideas and the information you send us</a></li><li><a href="#use">6. Acceptable use</a></li><li><a href="#ip">7. Intellectual property</a></li><li><a href="#feedback">8. Feedback</a></li><li><a href="#third">9. Links and third-party services</a></li><li><a href="#availability">10. Availability and changes to the Website</a></li><li><a href="#outside">11. Using the Website from outside India</a></li><li><a href="#disclaimer">12. Disclaimer</a></li><li><a href="#liability">13. Limitation of liability</a></li><li><a href="#indemnity">14. Indemnity</a></li><li><a href="#privacy">15. Privacy</a></li><li><a href="#comms">16. Electronic communications</a></li><li><a href="#termination">17. Suspension and termination</a></li><li><a href="#changes">18. Changes to these Terms</a></li><li><a href="#law">19. Governing law and jurisdiction</a></li><li><a href="#disputes">20. Dispute resolution</a></li><li><a href="#force">21. Events beyond our control</a></li><li><a href="#general">22. General</a></li><li><a href="#contact">23. Contact and grievances</a></li></ol></nav>
         <section class="prose__sec legal__sec" id="agreement">
           <h2>1. About these terms</h2>
 <p>These Terms of Use (the <b>"Terms"</b>) govern your access to and use of <a href="/">tapenterprisesystems.com</a> and its pages, content, guides and forms, including the project profile (together, the <b>"Website"</b>). The Website is operated by <b>TAP Enterprise Systems LLP</b>, a limited liability partnership registered in India under the Limited Liability Partnership Act, 2008, which also trades as <b>"TAP"</b> and <b>"The Applications People"</b> (<b>"TAP"</b>, <b>"we"</b>, <b>"us"</b> or <b>"our"</b>).</p>
 <p>By accessing or using the Website you agree to be bound by these Terms and by our <a href="/privacy/">Privacy Policy</a>, which forms part of them. If you do not agree, please do not use the Website. If you use the Website on behalf of a company or other organisation, you confirm that you have the authority to accept these Terms on its behalf, and "you" includes that organisation.</p>
+<p>The Website is operated from India and is available to visitors around the world. Section 11 explains what applies if you use it from outside India.</p>
 <p>These Terms are an electronic record under the Information Technology Act, 2000 and the rules made under it. They are generated by a computer system and do not require any physical or digital signature.</p>
         </section>
         <section class="prose__sec legal__sec" id="eligibility">
@@ -205,66 +205,84 @@
 <p>We aim to keep the Website available, but we do not guarantee that it, or any content on it, will always be available, uninterrupted, timely, secure or error-free. We may suspend, withdraw, change or restrict all or part of the Website at any time, for business or operational reasons, without notice or liability.</p>
 <p>Messages sent through the project profile rely on third-party delivery services and the internet. We are not responsible for submissions that are delayed, lost or not received. If you don't hear from us within two working days, please email us directly.</p>
         </section>
+        <section class="prose__sec legal__sec" id="outside">
+          <h2>11. Using the Website from outside India</h2>
+<ul class="ticks">
+<li><b>Local laws.</b> If you access the Website from outside India, you do so on your own initiative and are responsible for complying with the laws that apply where you are. We make no representation that the Website or its content is appropriate or lawful in every country.</li>
+<li><b>Sanctions and export controls.</b> You confirm that you are not located in, ordinarily resident in, or organised under the laws of any country or territory subject to comprehensive sanctions imposed by India, the United Nations, the United States, the European Union or the United Kingdom. You also confirm that you are not named on, or owned or controlled by anyone named on, any sanctions or restricted-party list of those authorities. We may decline enquiries or work where this is not the case, or where providing services would breach sanctions or export control laws.</li>
+<li><b>Your local consumer rights.</b> Some countries give consumers rights that cannot be excluded or limited by contract. Examples include the Australian Consumer Law, the New Zealand Consumer Guarantees Act 1993, the consumer laws of the European Union and the United Kingdom, and the laws of some US states. Nothing in these Terms excludes or limits those rights where they apply to you. If you use the Website for business purposes, you agree, to the extent the law allows, that consumer guarantees for personal or household use, including those under the New Zealand Consumer Guarantees Act 1993, do not apply.</li>
+</ul>
+        </section>
         <section class="prose__sec legal__sec" id="disclaimer">
-          <h2>11. Disclaimer</h2>
+          <h2>12. Disclaimer</h2>
 <p>To the fullest extent permitted by law, the Website and all content on it are provided on an <b>"as is"</b> and <b>"as available"</b> basis, without any representation, warranty or condition of any kind, express or implied. This includes any implied warranties of accuracy, completeness, merchantability, satisfactory quality, fitness for a particular purpose, title and non-infringement. We do not warrant that the Website is free of viruses or other harmful components.</p>
+<p>Some jurisdictions do not allow certain warranties to be excluded. In those jurisdictions, the exclusions above apply only to the extent the law allows.</p>
         </section>
         <section class="prose__sec legal__sec" id="liability">
-          <h2>12. Limitation of liability</h2>
-<p>To the fullest extent permitted by applicable law:</p>
+          <h2>13. Limitation of liability</h2>
+<p>The Website, including its guides and the project profile, is provided free of charge. The limits below reflect that, and they form an essential basis of the terms on which we make it available. To the fullest extent permitted by applicable law:</p>
 <ul class="ticks">
-<li>TAP, its partners, employees, contractors and agents are not liable for any indirect, incidental, special, consequential, exemplary or punitive loss or damage, or for any loss of profit, revenue, business, opportunity, goodwill, anticipated savings or data, arising out of or in connection with your use of, or inability to use, the Website or reliance on its content. This applies however it arises, whether in contract, tort (including negligence), breach of statutory duty or otherwise, and even if foreseeable or if we were told it was possible.</li>
-<li>TAP's total aggregate liability to you for all claims arising out of or in connection with the Website or these Terms is limited to <b>INR 5,000 (Indian Rupees five thousand)</b>.</li>
-<li>Our liability in connection with any services we provide is governed solely by the signed agreement for those services.</li>
+<li><b>No indirect losses.</b> TAP is not liable for any indirect, incidental, special, consequential, exemplary or punitive loss or damage. TAP is also not liable for any loss of profit, revenue, business, contracts, opportunity, goodwill, reputation, anticipated savings or data, or for wasted expenditure. This applies to losses arising out of or in connection with your use of, or inability to use, the Website, or your reliance on its content. It applies however the loss arises, whether in contract, tort (including negligence), breach of statutory duty or otherwise, and even if the loss was foreseeable or we were told it was possible.</li>
+<li><b>Overall cap.</b> TAP's total aggregate liability to you for all claims arising out of or in connection with the Website or these Terms is limited to <b>USD 100 (one hundred US dollars) or its equivalent in Indian Rupees</b>.</li>
+<li><b>Time limit for claims.</b> Any claim arising out of or in connection with the Website or these Terms must be brought within one year after the cause of action arises. After that, it is permanently barred, unless the law that applies does not allow this period to be shortened.</li>
+<li><b>No personal liability of our people.</b> TAP Enterprise Systems LLP is a limited liability partnership. You agree that any claim relating to the Website or these Terms may be brought only against TAP Enterprise Systems LLP. No claim may be brought personally against any of its partners, designated partners, employees, contractors or agents, each of whom may rely on this clause and on the protections in this section.</li>
+<li><b>Services are separate.</b> Our liability for any services we provide is governed solely by the limits and exclusions in the signed agreement for those services.</li>
 </ul>
-<p>Nothing in these Terms excludes or limits any liability that cannot be excluded or limited under applicable law, including liability for fraud.</p>
+<p><b>What we do not limit.</b> Nothing in these Terms excludes or limits liability that cannot lawfully be excluded or limited. This includes liability for:</p>
+<ul class="ticks">
+<li>death or personal injury caused by negligence;</li>
+<li>fraud or fraudulent misrepresentation;</li>
+<li>gross negligence or wilful misconduct, where the law does not allow it to be limited; and</li>
+<li>your non-excludable rights under applicable consumer protection laws, as described in section 11.</li>
+</ul>
         </section>
         <section class="prose__sec legal__sec" id="indemnity">
-          <h2>13. Indemnity</h2>
+          <h2>14. Indemnity</h2>
 <p>You agree to indemnify, defend and hold harmless TAP and its partners, employees, contractors and agents from and against all claims, demands, losses, liabilities, damages, costs and expenses, including reasonable legal fees, arising out of or relating to:</p>
 <ul class="ticks">
 <li>your breach of these Terms;</li>
 <li>your misuse of the Website;</li>
 <li>any Submission or content you send us that infringes the rights of any third party; or</li>
-<li>your breach of any applicable law.</li>
+<li>your breach of any applicable law, including sanctions and export control laws.</li>
 </ul>
         </section>
         <section class="prose__sec legal__sec" id="privacy">
-          <h2>14. Privacy</h2>
+          <h2>15. Privacy</h2>
 <p>Our <a href="/privacy/">Privacy Policy</a> explains how we collect and use personal data, and forms part of these Terms. By using the Website and sending us information, you acknowledge it.</p>
         </section>
         <section class="prose__sec legal__sec" id="comms">
-          <h2>15. Electronic communications</h2>
+          <h2>16. Electronic communications</h2>
 <p>When you use the Website or email us, you agree to receive communications from us electronically. Notices, agreements and other communications we send you electronically satisfy any legal requirement that they be in writing, to the extent permitted by law. Notices to TAP under these Terms must be sent by email to <a href="mailto:tejas@tapenterprisesystems.com">tejas@tapenterprisesystems.com</a>.</p>
         </section>
         <section class="prose__sec legal__sec" id="termination">
-          <h2>16. Suspension and termination</h2>
-<p>We may suspend or end your access to the Website at any time, without notice, if we reasonably believe you have breached these Terms or applicable law, or to protect the Website, TAP or others. Sections 5, 7, 8 and 11 to 21, and any other provisions that by their nature should survive, will continue to apply after your access ends.</p>
+          <h2>17. Suspension and termination</h2>
+<p>We may suspend or end your access to the Website at any time, without notice, if we reasonably believe you have breached these Terms or applicable law, or to protect the Website, TAP or others. Sections 5, 7, 8 and 11 to 22, and any other provisions that by their nature should survive, will continue to apply after your access ends.</p>
         </section>
         <section class="prose__sec legal__sec" id="changes">
-          <h2>17. Changes to these Terms</h2>
+          <h2>18. Changes to these Terms</h2>
 <p>We may revise these Terms at any time by updating this page and the effective date shown on it. The revised Terms apply from the date they are published. Please check this page from time to time. If you keep using the Website after changes are published, you accept the revised Terms.</p>
         </section>
         <section class="prose__sec legal__sec" id="law">
-          <h2>18. Governing law and jurisdiction</h2>
+          <h2>19. Governing law and jurisdiction</h2>
 <p>These Terms, and any dispute or claim arising out of or in connection with them, the Website or their subject matter (including non-contractual disputes or claims), are governed by and interpreted in accordance with the <b>laws of India</b>, without regard to conflict of law principles.</p>
-<p>Subject to section 19, the courts at <b>Bengaluru (Bangalore), Karnataka, India</b> have <b>exclusive jurisdiction</b> over all such disputes and claims. You consent to the personal jurisdiction of those courts and waive any objection to proceedings there on the grounds of venue or inconvenient forum.</p>
+<p>Subject to section 20, the courts at <b>Bengaluru (Bangalore), Karnataka, India</b> have <b>exclusive jurisdiction</b> over all such disputes and claims. You consent to the personal jurisdiction of those courts and waive any objection to proceedings there on the grounds of venue or inconvenient forum.</p>
         </section>
         <section class="prose__sec legal__sec" id="disputes">
-          <h2>19. Dispute resolution</h2>
+          <h2>20. Dispute resolution</h2>
 <ul class="ticks">
 <li><b>Talk first.</b> If a dispute arises, the party raising it must notify the other in writing with reasonable details. Both parties will try in good faith to resolve it through discussion within 30 days of that notice.</li>
 <li><b>Arbitration.</b> Any dispute not resolved within that period will be referred to and finally resolved by arbitration under the Arbitration and Conciliation Act, 1996, as amended. The tribunal will be a sole arbitrator appointed by mutual agreement of the parties or, failing agreement, in accordance with that Act. The <b>seat and venue of arbitration will be Bengaluru, Karnataka, India</b>. The proceedings will be in English and kept confidential, and the award will be final and binding on the parties.</li>
 <li><b>Court relief.</b> Nothing in this section prevents either party from seeking urgent interim or injunctive relief from the courts at Bengaluru, Karnataka, India, including to protect intellectual property or confidential information.</li>
-<li><b>Your statutory rights.</b> Nothing in these Terms limits any right you have under the Consumer Protection Act, 2019 or any other law that cannot be excluded by contract.</li>
+<li><b>Individual claims only.</b> To the extent permitted by law, disputes will be resolved only on an individual basis. Neither party may bring or take part in any class, collective or representative action or arbitration against the other. Each party also waives any right to a jury trial.</li>
+<li><b>Your statutory rights.</b> Nothing in these Terms limits any right you have under India's Consumer Protection Act, 2019, or under any other law that cannot be excluded by contract. If you are a consumer living in a country whose mandatory laws let you bring proceedings in your local courts, such as the European Union or the United Kingdom, nothing in these Terms takes that right away.</li>
 </ul>
         </section>
         <section class="prose__sec legal__sec" id="force">
-          <h2>20. Events beyond our control</h2>
+          <h2>21. Events beyond our control</h2>
 <p>We are not liable for any failure or delay in operating the Website, or in responding to you, caused by events beyond our reasonable control. These include natural disasters, epidemics, war, civil unrest, government action, power or internet failures, cyber attacks, and failures of third-party service providers.</p>
         </section>
         <section class="prose__sec legal__sec" id="general">
-          <h2>21. General</h2>
+          <h2>22. General</h2>
 <ul class="ticks">
 <li><b>Entire agreement.</b> These Terms and the Privacy Policy are the entire agreement between you and TAP about your use of the Website. Any signed agreement for services is separate and prevails for those services.</li>
 <li><b>Severability.</b> If any provision of these Terms is found invalid or unenforceable, it will be enforced to the maximum extent permitted, and the remaining provisions will continue in full force.</li>
@@ -275,7 +293,7 @@
 </ul>
         </section>
         <section class="prose__sec legal__sec" id="contact">
-          <h2>22. Contact and grievances</h2>
+          <h2>23. Contact and grievances</h2>
 <p>Questions or complaints about these Terms or the Website can be sent to:</p>
 <dl class="facts">
 <dt>Company</dt><dd>TAP Enterprise Systems LLP (TAP, The Applications People)</dd>
@@ -311,7 +329,7 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=202612130206" defer></script>
-  <script src="/js/profile.js?v=202612130206" defer></script>
+  <script src="/js/main.js?v=202612131038" defer></script>
+  <script src="/js/profile.js?v=202612131038" defer></script>
 </body>
 </html>
