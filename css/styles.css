@@ -772,3 +772,19 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
 .legal__sec h3 { margin: 34px 0 14px; font-size: clamp(18px, 1.7vw, 21px); font-weight: 750; letter-spacing: -.01em; line-height: 1.3; color: var(--ink); }
 .legal__sec h3 + p, .legal__sec p + .ticks, .legal__sec .ticks + p { margin-top: 14px; }
 @media (max-width: 600px) { .flow { padding: 24px 22px; } }
+/* legal tables: let the first column wrap and share the width sensibly */
+.legal .tbl { table-layout: fixed; }
+.legal .tbl td:first-child { white-space: normal; }
+.legal .tbl th:nth-child(1) { width: 38%; } .legal .tbl th:nth-child(2) { width: 30%; } .legal .tbl th:nth-child(3) { width: 32%; }
+.legal .tbl td { font-size: 15.5px; line-height: 1.55; }
+@media (max-width: 700px) {
+  .legal .tblw { margin-inline: 0; padding-inline: 0; overflow: visible; }
+  .legal .tblw .tbl { min-width: 0; table-layout: auto; }
+  .legal .tbl tr:first-child { display: none; }
+  .legal .tbl tr, .legal .tbl td { display: block; width: auto; }
+  .legal .tbl tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .legal .tbl td { padding: 0; border: 0; }
+  .legal .tbl td + td { margin-top: 8px; }
+  .legal .tbl td:nth-child(2)::before { content: "Data used: "; color: var(--label); font-weight: 600; }
+  .legal .tbl td:nth-child(3)::before { content: "Basis: "; color: var(--label); font-weight: 600; }
+}
