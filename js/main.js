@@ -19,6 +19,19 @@
     document.head.appendChild(b);
   }
 
+  /* ---------- Currency switch (pricing): rupees for visitors in India, US dollars elsewhere.
+     Nothing is stored; the choice applies to this page view only. ---------- */
+  const curT = $('[data-cur-toggle]');
+  if (curT) {
+    let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    const setCur = c => {
+      document.documentElement.dataset.cur = c;
+      $$('[data-cur]', curT).forEach(b => b.setAttribute('aria-pressed', b.dataset.cur === c));
+    };
+    setCur(/^Asia\/(Kolkata|Calcutta)$/.test(tz) ? 'inr' : 'usd');
+    $$('[data-cur]', curT).forEach(b => b.addEventListener('click', () => setCur(b.dataset.cur)));
+  }
+
   $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
   /* ---------- Nav ---------- */

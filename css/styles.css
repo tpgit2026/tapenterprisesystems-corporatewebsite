@@ -788,3 +788,59 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
   .legal .tbl td:nth-child(2)::before { content: "Data used: "; color: var(--label); font-weight: 600; }
   .legal .tbl td:nth-child(3)::before { content: "Basis: "; color: var(--label); font-weight: 600; }
 }
+
+/* ---------- Pricing ---------- */
+.cur--inr { display: none; }
+html[data-cur="inr"] .cur--inr { display: inline; }
+html[data-cur="inr"] .cur--usd { display: none; }
+.curs { display: inline-flex; margin-top: 34px; border: 1px solid var(--line-2); }
+.curs button { padding: 11px 18px; font-size: 14.5px; font-weight: 600; color: var(--muted); transition: color .2s, background .2s; }
+.curs button[aria-pressed="true"] { color: #fff; background: var(--blue); }
+.curs button:not([aria-pressed="true"]):hover { color: var(--ink); }
+.pricing { padding: clamp(48px, 6vw, 80px) 0 24px; }
+.tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+.tier { position: relative; display: flex; flex-direction: column; padding: 30px 26px; border: 1px solid var(--line-2); background: rgba(255,255,255,.015); }
+.tier--pop { border-color: rgba(74,168,240,.55); background: linear-gradient(180deg, rgba(42,127,193,.14), rgba(42,127,193,.03)); }
+.tier__badge { position: absolute; top: -12px; left: 26px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--blue); }
+.tier h3 { font-size: 26px; letter-spacing: -.02em; }
+.tier__tag { margin-top: 8px; min-height: 2.8em; font-size: 15px; line-height: 1.45; color: var(--body); }
+.tier__price { margin-top: 18px; color: var(--ink); line-height: 1.1; }
+.tier__price .from { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--label); }
+.tier__price b { font-size: clamp(28px, 2.4vw, 34px); font-weight: 800; letter-spacing: -.02em; }
+.tier__time { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+.tier__time b { color: var(--body); font-weight: 600; }
+.tier__list { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); gap: 10px; flex: 1; }
+.tier__list li { font-size: 15px; line-height: 1.5; padding-left: 24px; }
+.tier__list li::before { width: 7px; height: 7px; top: .6em; }
+.tier__care { margin-top: 20px; font-size: 13.5px; color: var(--muted); }
+.tier__btn { margin-top: 16px; justify-content: center; }
+.pricing__note { margin-top: 22px; font-size: 14.5px; color: var(--muted); }
+.disc { margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 4vw, 56px); padding: clamp(28px, 4vw, 48px); border: 1px solid var(--line-2); background: radial-gradient(120% 140% at 0% 0%, rgba(42,127,193,.18), transparent 60%), #080c11; scroll-margin-top: 100px; }
+.disc h2 { margin-top: 16px; font-size: clamp(28px, 3vw, 40px); letter-spacing: -.02em; line-height: 1.1; }
+.disc__lead { margin: 16px 0 22px; font-size: 17px; line-height: 1.65; max-width: 36em; }
+.disc__lead b { color: var(--ink); }
+.disc .ticks li { font-size: 16px; }
+.disc__side { align-self: center; padding: 28px; border: 1px solid var(--line-2); background: rgba(6,8,11,.6); }
+.disc__price { margin-top: 0; }
+.disc__side .btn { margin-top: 22px; width: 100%; justify-content: center; }
+.disc__small { margin-top: 14px; font-size: 13.5px; color: var(--muted); text-align: center; }
+.pricing__sec { max-width: 980px; }
+.tbl--price td:first-child { white-space: normal; }
+.tbl--price td { font-size: 15.5px; line-height: 1.55; }
+.tbl--price .per { font-size: 13px; color: var(--muted); font-weight: 400; }
+.tbl--price b { color: var(--ink); }
+.pricing__small { font-size: 13.5px !important; color: var(--muted); }
+.pricing .prose__sec { scroll-margin-top: 96px; }
+@media (max-width: 1100px) { .tiers { grid-template-columns: 1fr 1fr; row-gap: 28px; } }
+@media (max-width: 760px) {
+  .tiers { grid-template-columns: 1fr; }
+  .tier__tag { min-height: 0; }
+  .disc { grid-template-columns: 1fr; }
+  .pricing .tblw .tbl { min-width: 0; table-layout: auto; }
+  .pricing .tbl tr:first-child { display: none; }
+  .pricing .tbl tr, .pricing .tbl td { display: block; }
+  .pricing .tbl tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .pricing .tbl td { padding: 0; border: 0; }
+  .pricing .tbl td + td { margin-top: 6px; }
+  .pricing .tblw { margin-inline: 0; padding-inline: 0; }
+}
