@@ -793,10 +793,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; 
 .cur--inr { display: none; }
 html[data-cur="inr"] .cur--inr { display: inline; }
 html[data-cur="inr"] .cur--usd { display: none; }
-.curs { display: inline-flex; margin-top: 34px; border: 1px solid var(--line-2); }
-.curs button { padding: 11px 18px; font-size: 14.5px; font-weight: 600; color: var(--muted); transition: color .2s, background .2s; }
-.curs button[aria-pressed="true"] { color: #fff; background: var(--blue); }
-.curs button:not([aria-pressed="true"]):hover { color: var(--ink); }
+.pricing__cur { margin-top: 26px; font-size: 15px; color: var(--muted); }
 .pricing { padding: clamp(48px, 6vw, 80px) 0 24px; }
 .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
 .tier { position: relative; display: flex; flex-direction: column; padding: 30px 26px; border: 1px solid var(--line-2); background: rgba(255,255,255,.015); }
