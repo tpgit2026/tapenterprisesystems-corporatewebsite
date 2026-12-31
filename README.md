@@ -1,6 +1,6 @@
 # TAP Enterprise Systems: corporate website
 
-The site for **www.tapenterprisesystems.com**, by TAP Enterprise Systems LLP (The Applications People).
+The site for **www.tapenterprisesystems.com**, by TAP Enterprise Systems (The Applications People).
 
 It is a static site written in plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 

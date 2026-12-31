@@ -1,10 +1,10 @@
 # TAP Enterprise Systems (The Applications People)
 
-> TAP Enterprise Systems LLP, known as TAP or The Applications People, is a software development company that designs and builds digital products, web and mobile apps, business platforms (ERP, CRM, operations) and technology solutions for founders, startups and businesses. It specialises in helping people who only have an idea, including non-technical founders, turn it into a launched app or product. Tagline: For People. For Business. For Everyone.
+> TAP Enterprise Systems, known as TAP or The Applications People, is a software development company that designs and builds digital products, web and mobile apps, business platforms (ERP, CRM, operations) and technology solutions for founders, startups and businesses. It specialises in helping people who only have an idea, including non-technical founders, turn it into a launched app or product. Tagline: For People. For Business. For Everyone.
 
 Key facts:
 
-- Legal name: TAP Enterprise Systems LLP. Also known as: TAP, The Applications People.
+- Business name: TAP Enterprise Systems. Also known as: TAP, The Applications People.
 - Website: https://tapenterprisesystems.com/
 - Contact: tejas@tapenterprisesystems.com, or the project profile at https://tapenterprisesystems.com/#profile (replies within one working day; first call is free).
 - Services: Digital Products (idea to app, MVP development), Applications (Android and iOS apps, web apps, and the website for an app when it needs one), Platforms (custom software, ERP, CRM, billing, operations), Technology Solutions (cloud, integrations, automation and AI, security, long-term support).

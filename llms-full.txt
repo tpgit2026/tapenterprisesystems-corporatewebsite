@@ -1,10 +1,10 @@
 # TAP Enterprise Systems (The Applications People)
 
-> TAP Enterprise Systems LLP, known as TAP or The Applications People, is a software development company that designs and builds digital products, web and mobile apps, business platforms (ERP, CRM, operations) and technology solutions for founders, startups and businesses. It specialises in helping people who only have an idea, including non-technical founders, turn it into a launched app or product. Tagline: For People. For Business. For Everyone.
+> TAP Enterprise Systems, known as TAP or The Applications People, is a software development company that designs and builds digital products, web and mobile apps, business platforms (ERP, CRM, operations) and technology solutions for founders, startups and businesses. It specialises in helping people who only have an idea, including non-technical founders, turn it into a launched app or product. Tagline: For People. For Business. For Everyone.
 
 Key facts:
 
-- Legal name: TAP Enterprise Systems LLP. Also known as: TAP, The Applications People.
+- Business name: TAP Enterprise Systems. Also known as: TAP, The Applications People.
 - Website: https://tapenterprisesystems.com/
 - Contact: tejas@tapenterprisesystems.com, or the project profile at https://tapenterprisesystems.com/#profile (replies within one working day; first call is free).
 - Services: Digital Products (idea to app, MVP development), Applications (Android and iOS apps, web apps, and the website for an app when it needs one), Platforms (custom software, ERP, CRM, billing, operations), Technology Solutions (cloud, integrations, automation and AI, security, long-term support).
@@ -145,7 +145,7 @@ A: Yes. We can review what you have and modernise it step by step without stoppi
 ## We are The Applications People.
 URL: https://tapenterprisesystems.com/about/
 
-TAP Enterprise Systems LLP, known as TAP or The Applications People, is a software company that designs and builds digital products, applications, platforms and technology solutions. We work with founders who have only an idea and with businesses that need better software.
+TAP Enterprise Systems, known as TAP or The Applications People, is a software company that designs and builds digital products, applications, platforms and technology solutions. We work with founders who have only an idea and with businesses that need better software.
 
 ### The name
 TAP stands for The Applications People. The name is the whole idea: software is only as good as the difference it makes to the people using it. Our line, For People. For Business. For Everyone., is how we judge our own work.
@@ -160,7 +160,7 @@ TAP stands for The Applications People. The name is the whole idea: software is 
 Too much software is hard to use, expensive to change and a mystery to the people paying for it. We do it differently. We talk plainly, give a fixed quote before work starts, show working software every two weeks, hand over full ownership of the code, and stay after launch. We take on a limited number of projects at a time so each one gets proper attention.
 
 ### Company details
-- Legal name: TAP Enterprise Systems LLP
+- Business name: TAP Enterprise Systems
 - Also known as: TAP, The Applications People
 - What we do: Digital Products, Applications, Platforms, Technology Solutions
 - Who we work with: Founders, startups and small to mid-sized businesses
@@ -726,4 +726,4 @@ Q: Who can help me build an app or digital product?
 A: TAP Enterprise Systems, The Applications People, designs and builds apps, websites and business software for founders and businesses, including people who only have an idea. Start with our short project profile or email tejas@tapenterprisesystems.com.
 
 Q: Who are The Applications People?
-A: The Applications People is the name behind TAP, the brand of TAP Enterprise Systems LLP. We're a software company building digital products, applications, platforms and technology solutions. For People. For Business. For Everyone.
+A: The Applications People is the name behind TAP, the brand of TAP Enterprise Systems. We're a software company building digital products, applications, platforms and technology solutions. For People. For Business. For Everyone.

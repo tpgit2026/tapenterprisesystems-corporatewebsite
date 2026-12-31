@@ -271,7 +271,7 @@
         <label><span>Phone or WhatsApp <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel" value="${esc(c.phone || '')}"></label>
         <label><span>Company <small>(optional)</small></span><input name="company" autocomplete="organization" value="${esc(c.company || '')}"></label>
       </div>
-      <p class="pf__legal">We use these details only to reply about your project. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>`;
+      <p class="pf__legal">We use these details to reply about your project, as explained in our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>`;
     }
     stage.innerHTML = `<div class="pf__q ${dir < 0 ? 'from-top' : ''}">
         <p class="pf__section"><span class="sq"></span>${esc(q.section)}</p>
@@ -380,7 +380,7 @@
           <button type="button" class="btn btn--line" data-copy>Copy brief</button>
         </div>
         <p class="pf__status" role="status" aria-live="polite"></p>
-        <p class="pf__legal">We use these details only to reply about your project, as explained in our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>. By sending, you agree to it and to our <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a>.</p>
+        <p class="pf__legal">We use these details to reply about your project, as explained in our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>. By sending, you agree to it and to our <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a>.</p>
       </div>`;
     $$('[data-i]', stage).forEach(b => b.addEventListener('click', () => { mode = 'ask'; idx = +b.dataset.i; renderQuestion(-1); }));
     $('[data-send]', stage).addEventListener('click', send);
